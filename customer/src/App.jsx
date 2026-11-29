@@ -1,22 +1,20 @@
-// import { useState } from 'react'
-// import heroImg from './assets/hero.png'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from './assets/vite.svg'
-import { Route, Routes } from "react-router-dom";
-import HomePages from './pages/HomePages.jsx'
-// import './App.css'
+import { Route, Routes } from 'react-router-dom';
+import HomePages from './pages/HomePages.jsx';
+import { MyNavbar } from './components/MyNavbar.jsx';
 
 function App() {
-  // const [count, setCount] = useState(0);
-
   return (
-    
-    <main>
-      <Routes>
-        <Route path="/" element={<HomePages />} />
-      </Routes>
-    </main>
-  )
+    <div className="App">
+      <header className="sticky top-0 z-50 border-b border-stone-200 bg-[#FFF9EF]/95 backdrop-blur-md">
+        <MyNavbar />
+      </header> 
+      <main>
+        <Routes>
+          <Route path="/" element={<HomePages />} />
+        </Routes>
+      </main>
+    </div>
+  );
 }
 
-export default App
+export default App;
