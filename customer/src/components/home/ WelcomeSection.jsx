@@ -1,6 +1,7 @@
 import welcomeCustomer from '../../assets/welcome-customer.webp';
 import { FaArrowRight } from 'react-icons/fa';
 import ScrollReveal from './ScrollReveal.jsx';
+import { Link } from 'react-router-dom';
 
 function WelcomeSection() {
   return (
@@ -22,12 +23,12 @@ function WelcomeSection() {
           <p className="mt-3 max-w-xl text-xs leading-5 text-[#765b4b] sm:mt-5 sm:text-base sm:leading-7 lg:text-lg">
             Temukan camilan favoritmu—dibuat fresh, disajikan dengan hati.
           </p>
-          <a
+          <Link
             href="#menu"
             className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#b32624] px-3.5 py-2.5 text-xs font-bold text-white shadow-md shadow-[#7b211d]/20 transition duration-200 hover:-translate-y-0.5 hover:bg-[#8f211f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f0bd3d] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fffaf2] sm:mt-6 sm:gap-2 sm:px-5 sm:py-3 sm:text-sm"
           >
             Jelajahi menu <FaArrowRight />
-          </a>
+          </Link>
         </ScrollReveal>
         <ScrollReveal
           className="relative flex h-full min-h-44 items-end justify-center sm:min-h-64 lg:min-h-96"

@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import HomePages from './pages/HomePages.jsx';
+import MenuPages from './pages/MenuPages.jsx';
 import { MyNavbar } from './components/layout/MyNavbar.jsx';
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
       <main>
         <Routes>
           <Route path="/" element={<HomePages />} />
+          <Route path="/menu" element={<MenuPages />} />
         </Routes>
       </main>
     </div>

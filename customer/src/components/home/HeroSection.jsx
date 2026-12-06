@@ -1,6 +1,8 @@
-import { Badge, Button } from 'flowbite-react';
+// import { Badge, Button } from 'flowbite-react';
+import { Badge } from "@/components/ui/badge"
 import browniesMenu from '../../assets/brownies-menu.jpg';
 import ScrollReveal from './ScrollReveal.jsx';
+import { Link } from 'react-router-dom';
 
 function HeroSection() {
   return (
@@ -27,8 +29,8 @@ function HeroSection() {
                   menemani harimu.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
-                  <Button
-                    href="#menu"
+                  <Link
+                    to="/menu"
                     color="red"
                     className="rounded-full !bg-[#b32624] px-5 py-1 text-base font-bold !text-white hover:!bg-[#921d1c]"
                   >
@@ -36,9 +38,9 @@ function HeroSection() {
                     <span aria-hidden="true" className="ml-2">
                       ↗
                     </span>
-                  </Button>
-                  <Button
-                    href="https://wa.me/6289667723845"
+                  </Link>
+                  <Link
+                    to="https://wa.me/6289667723845"
                     target="_blank"
                     rel="noreferrer"
                     color="light"
@@ -48,7 +50,7 @@ function HeroSection() {
                     <span aria-hidden="true" className="ml-2">
                       ↗
                     </span>
-                  </Button>
+                  </Link>
                 </div>
                 <div className="mt-10 flex items-center gap-3 text-sm font-medium text-[#765b4b]">
                   <span className="flex -space-x-2" aria-hidden="true">
