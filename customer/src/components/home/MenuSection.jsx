@@ -16,7 +16,7 @@ function MenuSection() {
         animation="animate-fade-in-up animate-duration-900 animate-ease-out"
       >
         <div>
-          <Badge color="failure" className="mb-3 inline-flex rounded-full px-3 py-1">
+          <Badge className="mb-3 inline-flex rounded-full bg-red-100 px-3 py-1 text-red-800">
             Favorit Jajan Times
           </Badge>
           <h2 className="text-3xl font-black tracking-tight sm:text-4xl">Lagi pengen yang mana?</h2>

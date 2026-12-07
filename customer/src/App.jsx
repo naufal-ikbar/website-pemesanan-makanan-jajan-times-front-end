@@ -1,13 +1,13 @@
 import { Route, Routes } from 'react-router-dom';
 import HomePages from './pages/HomePages.jsx';
 import MenuPages from './pages/MenuPages.jsx';
-import { MyNavbar } from './components/layout/MyNavbar.jsx';
+import Navbar from './components/layout/MyNavbar.jsx';
 
 function App() {
   return (
     <div className="App">
       <header className="sticky top-0 z-50 shadow-xs border  border-stone-200 bg-[#FFF9EF]/95 backdrop-blur-md">
-        <MyNavbar />
+        <Navbar />
       </header>
       <main>
         <Routes>

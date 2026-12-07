@@ -2,9 +2,10 @@ import { BsArrowUpRight, BsChatQuoteFill, BsInstagram, BsWhatsapp } from 'react-
 import { FaLocationDot } from 'react-icons/fa6';
 import { FaClock } from 'react-icons/fa';
 import { BiSolidFoodMenu } from 'react-icons/bi';
-import logo from '../../assets/profile-jajan-times.png';
+import logo from '../../assets/logo_jajan_times.webp';
 import { AiFillHome } from 'react-icons/ai';
 import ScrollReveal from '../home/ScrollReveal.jsx';
+import { Link } from 'react-router-dom';
 const currentYear = new Date().getFullYear();
 
 export function Footer() {
@@ -30,30 +31,31 @@ export function Footer() {
               Dibuat fresh, disajikan dengan hati.
             </p>
           </div>
-          <a
-            href="#menu"
+          <Link
+            to="/menu"
             className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full bg-[#f6c94e] px-5 py-3 text-sm font-extrabold text-[#542d1d] transition duration-200 hover:-translate-y-0.5 hover:bg-[#ffda73] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#542d1d]"
           >
             Lihat menu <BsArrowUpRight aria-hidden="true" />
-          </a>
+          </Link>
         </ScrollReveal>
 
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-8">
           <ScrollReveal
             animation="animate-fade-in-up animate-duration-800 animate-ease-out"
           >
-            <a
-              href="/"
+            <Link
+              to="/"
               className="inline-flex items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c94e]"
               aria-label="Jajan Times, kembali ke beranda"
             >
               <img
                 src={logo}
-                alt=""
-                className="h-12 w-12 rounded-full border-2 border-[#f0bd3d] object-contain"
+                alt="logo Jajan Times"
+                loading="lazy"
+                className="h-auto w-12 rounded-full border-2 border-[#f0bd3d] object-contain"
               />
               <span className="text-xl font-black tracking-tight">Jajan Times</span>
-            </a>
+            </Link>
             <p className="mt-4 max-w-xs text-sm leading-6 text-[#ead7c1]">
               Teman terbaik di setiap gigitan. Temukan camilan favoritmu dan bikin harimu lebih
               menyenangkan.
@@ -67,29 +69,29 @@ export function Footer() {
               Jelajahi
             </h3>
             <div className="mt-4 flex flex-col gap-3">
-              <a
-                href="/"
+              <Link
+                to="/"
                 className="inline-flex w-fit items-center gap-2 text-sm text-[#ead7c1] transition-colors hover:text-[#f6c94e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c94e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#542d1d]"
               >
                 <AiFillHome aria-hidden="true" className="text-base" />
                 Beranda
-              </a>
-              <a
-                href="#menu"
+              </Link>
+              <Link
+                to="#menu"
                 className="inline-flex w-fit items-center gap-2 text-sm text-[#ead7c1] transition-colors hover:text-[#f6c94e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c94e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#542d1d]"
               >
                 <BiSolidFoodMenu aria-hidden="true" className="text-base" />
                 Menu camilan
-              </a>
-              <a
-                href="https://www.instagram.com/jajantimes"
+              </Link>
+              <Link
+                to="/testimoni"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex w-fit items-center gap-2 text-sm text-[#ead7c1] transition-colors hover:text-[#f6c94e] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f6c94e] focus-visible:ring-offset-2 focus-visible:ring-offset-[#542d1d]"
               >
                 <BsChatQuoteFill aria-hidden="true" className="text-base" />
                 Testimoni
-              </a>
+              </Link>
             </div>
           </ScrollReveal>
 

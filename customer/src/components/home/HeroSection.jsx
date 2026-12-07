@@ -1,6 +1,7 @@
 // import { Badge, Button } from 'flowbite-react';
-import { Badge } from "@/components/ui/badge"
-import browniesMenu from '../../assets/brownies-menu.jpg';
+import { Badge} from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import brownies from '../../assets/brownies.webp';
 import ScrollReveal from './ScrollReveal.jsx';
 import { Link } from 'react-router-dom';
 
@@ -15,8 +16,7 @@ function HeroSection() {
                 animation="animate-fade-in-up animate-duration-1000 animate-ease-out"
               >
                 <Badge
-                  color="warning"
-                  className="mb-6 inline-flex rounded-full px-3 py-1 text-[#8a351f]"
+                  className="mb-6 inline-flex rounded-full bg-[#FCD34D] px-3 py-1 text-[#8a351f] font-semibold"
                 >
                   Camilan rumahan, dibuat sepenuh hati
                 </Badge>
@@ -36,21 +36,21 @@ function HeroSection() {
                   >
                     Lihat menu
                     <span aria-hidden="true" className="ml-2">
-                      ↗
+                      ↗️
                     </span>
                   </Link>
-                  <Link
+                  <Button
                     to="https://wa.me/6289667723845"
                     target="_blank"
                     rel="noreferrer"
                     color="light"
-                    className="rounded-full border border-[#ead9c5] !bg-white/80 px-5 py-1 text-base font-bold !text-[#5b3928] hover:!bg-[#fff3df] hover:!border-[#b32624]"
+                    className="rounded-full border border-[#ead9c5] !bg-white/80 px-5 py-1 text-base font-bold !text-[#075E54] hover:!bg-[#fff3df] hover:!border-[#b32624]"
                   >
                     Tanya via WhatsApp
-                    <span aria-hidden="true" className="ml-2">
-                      ↗
+                    <span aria-hidden="true">
+                      ↗️
                     </span>
-                  </Link>
+                  </Button>
                 </div>
                 <div className="mt-10 flex items-center gap-3 text-sm font-medium text-[#765b4b]">
                   <span className="flex -space-x-2" aria-hidden="true">
@@ -81,8 +81,11 @@ function HeroSection() {
                 <div className="rotate-2 rounded-[2rem] bg-white p-3 shadow-[0_24px_70px_-25px_rgba(93,43,23,0.35)]">
                   <div className="aspect-[0.92] overflow-hidden rounded-[1.5rem] bg-[#f1e4d2]">
                     <img
-                      src={browniesMenu}
-                      alt="Pilihan fudgy brownies Jajan Times"
+                      src={brownies}
+                      alt="gambar brownies cokelat"
+                      loading="lazy"
+                      width="750"
+                      height="1000"
                       className="h-full w-full object-cover object-[50%_48%]"
                     />
                   </div>
