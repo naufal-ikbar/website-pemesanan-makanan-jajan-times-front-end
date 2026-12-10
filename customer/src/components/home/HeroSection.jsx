@@ -67,7 +67,7 @@ function HeroSection() {
                   Dibuat fresh, dinikmati bareng
                 </div>
               </ScrollReveal>
-    
+
               <ScrollReveal
                 className="relative mx-auto w-full max-w-[500px]"
                 animation="animate-zoom-in animate-duration-1000 animate-ease-out animate-delay-150"

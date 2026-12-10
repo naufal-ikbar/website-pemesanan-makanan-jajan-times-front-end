@@ -31,6 +31,7 @@ export default function MenuPages() {
             </a>
           </div>
         </div>
+        
       </section>
 
       <section id="menu" className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 sm:pb-24 lg:px-12">

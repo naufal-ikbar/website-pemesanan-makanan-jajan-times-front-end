@@ -49,7 +49,9 @@ function WelcomeSection() {
           <img
             src={welcomeCustomer}
             alt="Pelanggan Jajan Times menikmati brownies"
-            className="relative z-10 max-h-80 w-full object-contain object-bottom lg:max-h-[25rem]"
+            width="460"
+            height="542"
+            className="relative z-10 max-h-80 w-full object-contain object-bottom lg:max-h-100"
           />
         </ScrollReveal>
       </div>
