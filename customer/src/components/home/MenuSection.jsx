@@ -1,5 +1,5 @@
-import favorites from '../../utils/favorites.js';
-import { Badge } from "@/components/ui/badge";
+import favorites from '../../data/favorites.js';
+import { Badge } from '@/components/ui/badge';
 import { FaArrowRight } from 'react-icons/fa';
 import ScrollReveal from './ScrollReveal.jsx';
 import MenuCard from '../MenuCard.jsx';
