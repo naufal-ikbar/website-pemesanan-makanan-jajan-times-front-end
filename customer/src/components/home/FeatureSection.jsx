@@ -1,5 +1,5 @@
 import ScrollReveal from './ScrollReveal.jsx';
-import { FaClock } from 'react-icons/fa';
+import { Clock3 } from 'lucide-react';
 
 function FeatureSection() {
   return (
@@ -25,7 +25,7 @@ function FeatureSection() {
           animation="animate-fade-in-up animate-duration-800 animate-ease-out animate-delay-200"
         >
           <div className="flex items-center justify-center gap-2 text-[#9b6b32]">
-            <FaClock aria-hidden="true" />
+            <Clock3 aria-hidden="true" size={16} />
             <p className="text-sm font-bold">Kedai Buka</p>
           </div>
           <p className="mt-1 text-lg font-black text-[#542d1d]">13.00 - 19.00</p>

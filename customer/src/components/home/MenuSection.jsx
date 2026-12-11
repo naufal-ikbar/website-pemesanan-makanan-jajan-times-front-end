@@ -1,6 +1,6 @@
 import favorites from '../../data/favorites.js';
 import { Badge } from '@/components/ui/badge';
-import { FaArrowRight } from 'react-icons/fa';
+import { ArrowRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal.jsx';
 import MenuCard from '../MenuCard.jsx';
 import { Link } from 'react-router-dom';
@@ -28,7 +28,7 @@ function MenuSection() {
           to="/menu"
           className="shrink-0 inline-flex items-center gap-2 font-bold text-[#b32624] hover:text-[#85201c]"
         >
-          Lihat lebih banyak <FaArrowRight />
+          Lihat lebih banyak <ArrowRight aria-hidden="true" size={16} />
         </Link>
       </ScrollReveal>
 
