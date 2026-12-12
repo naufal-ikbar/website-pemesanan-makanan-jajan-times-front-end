@@ -4,7 +4,6 @@ import App from './App.jsx';
 import './styles/index.css';
 const root = createRoot(document.getElementById('root'));
 
-
 root.render(
   <BrowserRouter>
     <App />
