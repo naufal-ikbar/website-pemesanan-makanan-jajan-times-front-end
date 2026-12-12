@@ -81,9 +81,6 @@ export default function Navbar() {
         >
           Menu
         </Link>
-        <Link to="/testimoni" className={linkClassName}>
-          Testimoni
-        </Link>
         <Link to="/keranjang" className={linkClassName}>
           Keranjang
         </Link>
