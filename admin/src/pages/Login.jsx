@@ -22,16 +22,28 @@ export default function Login({ onLoginSuccess }) {
     setIsLoading(true);
 
     try {
-      // Simulasi loading sebelum terhubung ke API Backend
-      await new Promise((resolve) => setTimeout(resolve, 800));
+      const response = await fetch('http://localhost:3000/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username.trim(), password, role }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || 'Username atau password salah.');
+      }
+
+      localStorage.setItem('jajan_times_token', data.token);
+      localStorage.setItem('jajan_times_user', JSON.stringify(data.user));
 
       if (onLoginSuccess) {
-        onLoginSuccess({ username, role });
+        onLoginSuccess(data.user);
       } else {
-        setSuccessMessage(`Berhasil masuk sebagai ${role.toUpperCase()} (${username}).`);
+        setSuccessMessage(`Berhasil masuk sebagai ${data.user.role.toUpperCase()} (${data.user.username}).`);
       }
     } catch (err) {
-      setErrorMessage(err.message || 'Terjadi kesalahan saat login.');
+      setErrorMessage(err.message || 'Tidak dapat terhubung ke server backend.');
     } finally {
       setIsLoading(false);
     }
@@ -130,7 +142,7 @@ export default function Login({ onLoginSuccess }) {
             {/* Input Password */}
             <div>
               <label className="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1">
-                Kata Sandi
+                password
               </label>
               <div className="relative">
                 <input
