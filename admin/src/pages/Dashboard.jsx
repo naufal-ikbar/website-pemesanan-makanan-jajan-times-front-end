@@ -1,33 +1,60 @@
-export default function Dashboard({ user, onLogout }) {
-  return (
-    <div className="min-h-screen bg-[#FAF8F5]">
-      <header className="bg-[#9B1B1E] px-6 py-4 text-white shadow-md">
-        <div className="mx-auto flex max-w-5xl items-center justify-between">
-          <h1 className="text-xl font-black">
-            JAJAN <span className="text-[#FBBF24]">TIMES</span>
-          </h1>
-          <button
-            type="button"
-            onClick={onLogout}
-            className="rounded-lg border border-white/40 px-4 py-2 text-sm font-bold hover:bg-white/10"
-          >
-            Keluar
-          </button>
-        </div>
-      </header>
+import { useState } from 'react';
+import CompletedOrders from '../components/CompletedOrders';
+import Sidebar from '../components/Sidebar';
 
-      <main className="mx-auto max-w-5xl p-6">
-        <div className="rounded-2xl border border-red-100 bg-white p-8 shadow-sm">
-          <p className="text-sm font-bold uppercase tracking-wider text-[#9B1B1E]">
-            Dashboard {user.role}
-          </p>
-          <h2 className="mt-2 text-3xl font-black text-gray-900">
-            Selamat datang, {user.name || user.username}
-          </h2>
-          <p className="mt-2 text-gray-600">
-            Halaman dashboard {user.role} berhasil dimuat.
-          </p>
+const menuPages = {
+  dashboard: {
+    title: 'Dashboard Keuangan',
+    description: 'Sistem operasional UMKM Jajan Times',
+  },
+  pos: {
+    title: 'Mesin Kasir (POS)',
+    description: 'Sistem operasional UMKM Jajan Times',
+  },
+  active_orders: {
+    title: 'Daftar Order Aktif',
+    description: 'Sistem operasional UMKM Jajan Times',
+  },
+  completed_orders: {
+    title: 'Daftar Order Selesai',
+    description: 'Kelola riwayat transaksi dan cetak struk penjualan harian',
+  },
+  products: {
+    title: 'Kelola Menu Produk',
+    description: 'Sistem operasional UMKM Jajan Times',
+  },
+};
+
+export default function Dashboard({ user, onLogout }) {
+  const [activeMenu, setActiveMenu] = useState('completed_orders');
+  const currentPage = menuPages[activeMenu] ?? menuPages.completed_orders;
+
+  return (
+    <div className="flex min-h-screen flex-col bg-[#FAF8F5] md:flex-row">
+      <Sidebar
+        activeMenu={activeMenu}
+        setActiveMenu={setActiveMenu}
+        onLogout={onLogout}
+        adminName={user?.username || user?.name || 'Admin Jajan'}
+        role={user?.role === 'admin' ? 'Admin Toko' : 'Kasir Toko'}
+      />
+
+      <main className="min-w-0 flex-1 p-3 sm:p-5 lg:overflow-y-auto lg:p-8">
+        <div className="mb-5 sm:mb-6">
+          <h1 className="text-xl font-black text-gray-900 sm:text-2xl">{currentPage.title}</h1>
+          <p className="mt-0.5 text-sm text-gray-500">{currentPage.description}</p>
         </div>
+
+        {activeMenu === 'completed_orders' ? (
+          <CompletedOrders />
+        ) : (
+          <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-gray-400 sm:p-12">
+            <span className="text-4xl" aria-hidden="true">🛠️</span>
+            <p className="mt-2 text-sm font-semibold">
+              Halaman ini sedang dikerjakan oleh partner tim (Naufal / DS).
+            </p>
+          </div>
+        )}
       </main>
     </div>
   );
