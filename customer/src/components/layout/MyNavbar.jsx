@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from '../ui/button.jsx';
+import useCart from '../../hooks/useCart.js';
 import logo from '../../assets/logo_jajan_times.webp';
 
 const linkClassName =
@@ -13,6 +14,7 @@ const orderButtonClassName =
 export default function Navbar() {
   const { pathname } = useLocation();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const { itemCount } = useCart();
 
   const closeMenu = () => setIsMenuOpen(false);
 
@@ -81,8 +83,16 @@ export default function Navbar() {
         >
           Menu
         </Link>
-        <Link to="/keranjang" className={linkClassName}>
+        <Link
+          to="/keranjang"
+          onClick={closeMenu}
+          aria-current={pathname === '/keranjang' ? 'page' : undefined}
+          className={`${linkClassName} inline-flex items-center gap-2`}
+        >
           Keranjang
+          <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#b32624] px-1.5 py-0.5 text-xs font-bold text-white">
+            {itemCount}
+          </span>
         </Link>
         <Link to="/lokasi" className={linkClassName}>
           Lokasi

@@ -1,11 +1,15 @@
 import { useState } from 'react';
+import { Toast } from '@base-ui/react/toast';
 import browniesImage from '../assets/brownies.webp';
 import savoryImage from '../assets/makanan_gurih.webp';
+import useCart from '../hooks/useCart.js';
 import CheckoutModal from './menu/CheckoutModal.jsx';
 import ProductDetailsModal from './menu/ProductDetailsModal.jsx';
 
 export default function MenuCard({ item }) {
   const [activeModal, setActiveModal] = useState(null);
+  const { addItem, storageError } = useCart();
+  const toastManager = Toast.useToastManager();
   const productImage =
     item.image || (item.name.toLowerCase().includes('brownies') ? browniesImage : savoryImage);
   const priceFormatter = new Intl.NumberFormat('id-ID', {
@@ -14,6 +18,17 @@ export default function MenuCard({ item }) {
     maximumFractionDigits: 0,
   });
   const formattedPrice = priceFormatter.format(Number(item.price));
+
+  const handleAddToCart = () => {
+    const saved = addItem(item, productImage);
+    if (saved) {
+      toastManager.add({
+        title: 'Berhasil ditambahkan!',
+        description: `${item.name} ada di keranjang.`,
+        type: 'success',
+      });
+    }
+  };
 
   return (
     <article className="group rounded-3xl border border-[#f0e2d0] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
@@ -43,13 +58,24 @@ export default function MenuCard({ item }) {
       </span>
       <p className="mt-3 font-extrabold text-[#b32624]">{formattedPrice}</p>
 
-      <button
-        type="button"
-        onClick={() => setActiveModal('details')}
-        className="mt-4 w-full rounded-xl bg-[#b32624] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#85201c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b32624]"
-      >
-        Detail Product
-      </button>
+      <div className="mt-4 grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={!item.is_available}
+          className="rounded-xl border border-[#b32624] px-3 py-2.5 text-sm font-bold text-[#b32624] transition hover:bg-[#fff3e3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b32624] disabled:cursor-not-allowed disabled:border-stone-300 disabled:text-stone-400"
+        >
+          + Keranjang
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveModal('details')}
+          className="rounded-xl bg-[#b32624] px-3 py-2.5 text-sm font-bold text-white transition hover:bg-[#85201c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b32624]"
+        >
+          Detail
+        </button>
+      </div>
+      {storageError && <p role="alert" className="mt-2 text-xs text-rose-700">{storageError}</p>}
 
       {activeModal === 'details' && (
         <ProductDetailsModal

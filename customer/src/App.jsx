@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import HomePages from './pages/HomePages.jsx';
 import MenuPages from './pages/MenuPages.jsx';
 import LocationPages from './pages/LocationPages.jsx';
+import CartPage from './pages/CartPage.jsx';
 import Navbar from './components/layout/MyNavbar.jsx';
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePages />} />
           <Route path="/menu" element={<MenuPages />} />
+          <Route path="/keranjang" element={<CartPage />} />
           <Route path="/lokasi" element={<LocationPages />} />
         </Routes>
       </main>
