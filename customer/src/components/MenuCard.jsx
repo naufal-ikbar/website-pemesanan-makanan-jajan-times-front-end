@@ -53,7 +53,7 @@ export default function MenuCard({ item }) {
         <img
           src={productImage}
           alt=""
-          className="aspect-[16/9] w-full bg-[#f5e1c4] object-cover"
+          className="aspect-video w-full bg-[#f5e1c4] object-cover"
         />
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
@@ -114,7 +114,7 @@ export default function MenuCard({ item }) {
                       : 'bg-stone-100 text-stone-700'
                   }`}
                 >
-                  {item.is_customizable ? 'Bisa request khusus' : 'Sesuai pilihan menu'}
+                  {item.is_customizable ? 'Bisa custom' : 'Sesuai menu'}
                 </span>
               </dd>
             </div>
