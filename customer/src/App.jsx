@@ -1,16 +1,24 @@
 import { Route, Routes } from 'react-router-dom';
 import HomePages from './pages/HomePages.jsx';
-import { MyNavbar } from './components/MyNavbar.jsx';
+import MenuPages from './pages/MenuPages.jsx';
+import LocationPages from './pages/LocationPages.jsx';
+import CartPage from './pages/CartPage.jsx';
+import CheckoutPage from './pages/CheckoutPage.jsx';
+import Navbar from './components/layout/MyNavbar.jsx';
 
 function App() {
   return (
     <div className="App">
-      <header className="sticky top-0 z-50 border-b border-stone-200 bg-[#FFF9EF]/95 backdrop-blur-md">
-        <MyNavbar />
-      </header> 
+      <header className="sticky top-0 z-50 shadow-xs border  border-stone-200 bg-[#FFF9EF]/95 backdrop-blur-md">
+        <Navbar />
+      </header>
       <main>
         <Routes>
           <Route path="/" element={<HomePages />} />
+          <Route path="/menu" element={<MenuPages />} />
+          <Route path="/keranjang" element={<CartPage />} />
+          <Route path="/checkout" element={<CheckoutPage />} />
+          <Route path="/lokasi" element={<LocationPages />} />
         </Routes>
       </main>
     </div>
