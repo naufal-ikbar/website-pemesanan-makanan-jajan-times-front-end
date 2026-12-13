@@ -6,7 +6,7 @@ export default function ToastViewport() {
 
   return (
     <Toast.Portal>
-      <Toast.Viewport className="fixed right-4 top-20 z-[100] flex w-[calc(100%-2rem)] max-w-sm flex-col gap-3 outline-none">
+      <Toast.Viewport className="fixed right-4 top-20 z-100 flex w-[calc(100%-2rem)] max-w-sm flex-col gap-3 outline-none">
         {toasts.map((toast) => (
           <Toast.Root
             key={toast.id}

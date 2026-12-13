@@ -127,7 +127,7 @@ export default function CheckoutForm({
             ].map((method) => (
               <label
                 key={method.value}
-                className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#ead9c5] p-3 transition has-[:checked]:border-[#b32624] has-[:checked]:bg-[#fff8f1]"
+                className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#ead9c5] p-3 transition has-checked:border-[#b32624] has-checked:bg-[#fff8f1]"
               >
                 <input
                   type="radio"
