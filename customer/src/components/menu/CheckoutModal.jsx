@@ -1,7 +1,7 @@
 import Modal from '../ui/Modal.jsx';
 import CheckoutForm from './CheckoutForm.jsx';
 
-export default function CheckoutModal({ isOpen, item, formattedPrice, onClose, onBack }) {
+export default function CheckoutModal({ isOpen, item, onClose, onBack }) {
   return (
     <Modal
       isOpen={isOpen}
@@ -11,7 +11,7 @@ export default function CheckoutModal({ isOpen, item, formattedPrice, onClose, o
     >
       <CheckoutForm
         item={item}
-        formattedPrice={formattedPrice}
+        titleId={`checkout-title-${item.id}`}
         onClose={onClose}
         onBack={onBack}
       />

@@ -181,10 +181,10 @@ export default function CartPage() {
                 Harga akhir dan ketersediaan akan dikonfirmasi saat kamu melakukan pemesanan.
               </p>
               <Link
-                to="/menu"
+                to="/checkout"
                 className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#b32624] px-4 py-3 font-bold text-white transition hover:bg-[#85201c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b32624]"
               >
-                Lanjut pilih menu
+                Checkout
               </Link>
             </aside>
           </div>

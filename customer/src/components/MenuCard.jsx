@@ -92,7 +92,6 @@ export default function MenuCard({ item }) {
         <CheckoutModal
           isOpen
           item={item}
-          formattedPrice={formattedPrice}
           onClose={() => setActiveModal(null)}
           onBack={() => setActiveModal('details')}
         />
