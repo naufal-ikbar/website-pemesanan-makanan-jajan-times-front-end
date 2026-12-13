@@ -1,7 +1,12 @@
 import { useRef } from 'react';
+import browniesImage from '../assets/brownies.webp';
+import savoryImage from '../assets/makanan_gurih.webp';
 
 export default function MenuCard({ item }) {
   const detailsDialog = useRef(null);
+  const productImage =
+    item.image ||
+    (item.name.toLowerCase().includes('brownies') ? browniesImage : savoryImage);
   const formattedPrice = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -10,11 +15,11 @@ export default function MenuCard({ item }) {
 
   return (
     <article className="group rounded-3xl border border-[#f0e2d0] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
-      <div className="grid aspect-[1.35] place-items-center rounded-2xl bg-[#f5e1c4]">
-        <span aria-hidden="true" className="text-7xl transition-transform group-hover:scale-110">
-          🍽️
-        </span>
-      </div>
+      <img
+        src={productImage}
+        alt={item.name}
+        className="aspect-[1.35] w-full rounded-2xl bg-[#f5e1c4] object-cover transition-transform group-hover:scale-[1.02]"
+      />
 
       <div className="mt-5 flex items-start justify-between gap-3">
         <div>
@@ -43,15 +48,20 @@ export default function MenuCard({ item }) {
             detailsDialog.current.close();
           }
         }}
-        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-md rounded-3xl border border-[#f0e2d0] bg-white p-0 text-[#3d2116] shadow-2xl backdrop:bg-[#3d2116]/55"
+        className="fixed inset-0 m-auto max-h-[90vh] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-3xl border border-[#f0e2d0] bg-white p-0 text-[#3d2116] shadow-2xl backdrop:bg-[#3d2116]/55"
       >
+        <img
+          src={productImage}
+          alt=""
+          className="aspect-[16/9] w-full bg-[#f5e1c4] object-cover"
+        />
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#9b6b32]">
                 Detail produk
               </p>
-              <h2 id={`product-title-${item.id}`} className="mt-2 text-2xl font-black">
+              <h2 id={`product-title-${item.id}`} className="mt-1 text-2xl font-black">
                 {item.name}
               </h2>
             </div>
@@ -68,33 +78,56 @@ export default function MenuCard({ item }) {
           <p className="mt-3 leading-7 text-[#806756]">{item.description}</p>
           <p className="mt-4 text-xl font-extrabold text-[#b32624]">{formattedPrice}</p>
 
-          <dl className="mt-6 space-y-4 rounded-2xl bg-[#fffaf2] p-4 text-sm">
-            <div className="flex justify-between gap-4">
-              <dt className="text-[#806756]">Kategori</dt>
-              <dd className="text-right font-semibold">{item.category_name || 'Menu Jajan Times'}</dd>
-            </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-[#806756]">Ketersediaan</dt>
-              <dd className="text-right font-semibold">
-                {item.is_available ? 'Tersedia' : 'Tidak tersedia'}
+          <dl
+            aria-label="Informasi produk"
+            className="mt-6 divide-y divide-[#ead9c5] rounded-2xl border border-[#f0e2d0] bg-[#fffaf2] px-4 text-sm"
+          >
+            <div className="flex items-center justify-between gap-3 py-3">
+              <dt className="shrink-0 text-[#806756]">Kategori</dt>
+              <dd>
+                <span className="inline-block rounded-full bg-amber-100 px-3 py-1.5 text-right text-xs font-bold text-amber-900">
+                  {item.category_name || 'Menu Jajan Times'}
+                </span>
               </dd>
             </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-[#806756]">Pilihan</dt>
-              <dd className="text-right font-semibold">
-                {item.is_customizable
-                  ? 'Bisa disesuaikan dengan permintaan'
-                  : 'Pilihan Tetap'}
+            <div className="flex items-center justify-between gap-3 py-3">
+              <dt className="shrink-0 text-[#806756]">Ketersediaan</dt>
+              <dd>
+                <span
+                  className={`inline-block rounded-full px-3 py-1.5 text-right text-xs font-bold ${
+                    item.is_available
+                      ? 'bg-emerald-100 text-emerald-800'
+                      : 'bg-rose-100 text-rose-800'
+                  }`}
+                >
+                  {item.is_available ? 'Tersedia' : 'Tidak tersedia'}
+                </span>
               </dd>
             </div>
-            <div className="flex justify-between gap-4">
-              <dt className="text-[#806756]">Persiapan Makanan</dt>
-              <dd className="text-right font-semibold">
-                {item.production_type === 'by_order'
-                  ? 'Sudah Disiapkan'
-                  : 'Dibuat Setelah Dipesan'}
+            <div className="flex items-center justify-between gap-3 py-3">
+              <dt className="shrink-0 text-[#806756]">Permintaan khusus</dt>
+              <dd>
+                <span
+                  className={`inline-block rounded-full px-3 py-1.5 text-right text-xs font-bold ${
+                    item.is_customizable
+                      ? 'bg-violet-100 text-violet-800'
+                      : 'bg-stone-100 text-stone-700'
+                  }`}
+                >
+                  {item.is_customizable ? 'Bisa request khusus' : 'Sesuai pilihan menu'}
+                </span>
               </dd>
             </div>
+            {/* <div className="flex items-center justify-between gap-3 py-3">
+              <dt className="shrink-0 text-[#806756]">Persiapan Makanan</dt>
+              <dd>
+                <span className="inline-block rounded-full bg-sky-100 px-3 py-1.5 text-right text-xs font-bold text-sky-800">
+                  {item.production_type === 'by_order'
+                    ? 'Sudah Disiapkan'
+                    : 'Dibuat Setelah Dipesan'}
+                </span>
+              </dd>
+            </div> */}
           </dl>
         </div>
       </dialog>
