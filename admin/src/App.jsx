@@ -1,122 +1,73 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from 'react';
+import Login from './pages/Login';
+import Logout from './pages/Logout';
+import Sidebar from './components/Sidebar';
+import CompletedOrders from './components/CompletedOrders';
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [authStatus, setAuthStatus] = useState('login'); // 'login' | 'authenticated' | 'logout'
+  const [currentUser, setCurrentUser] = useState(null);
+  const [activeMenu, setActiveMenu] = useState('completed_orders');
+
+  const handleLoginSuccess = (userData) => {
+    setCurrentUser(userData);
+    setAuthStatus('authenticated');
+  };
+
+  const handleLogout = () => {
+    const confirmLogout = window.confirm('Apakah Anda yakin ingin keluar dari Admin Jajan Times?');
+    if (confirmLogout) {
+      setCurrentUser(null);
+      localStorage.removeItem('token');
+      setAuthStatus('logout');
+    }
+  };
+
+  if (authStatus === 'login') {
+    return <Login onLoginSuccess={handleLoginSuccess} />;
+  }
+
+  if (authStatus === 'logout') {
+    return <Logout onBackToLogin={() => setAuthStatus('login')} />;
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <div className="flex min-h-screen bg-[#FAF8F5]">
+      <Sidebar
+        activeMenu={activeMenu}
+        setActiveMenu={setActiveMenu}
+        onLogout={handleLogout}
+        adminName={currentUser?.username || 'Admin Jajan'}
+        role={currentUser?.role === 'admin' ? 'Admin Toko' : 'Kasir Toko'}
+      />
+
+      <main className="flex-1 p-8 overflow-y-auto">
+        <div className="mb-6">
+          <h1 className="text-2xl font-black text-gray-900">
+            {activeMenu === 'completed_orders' && 'Daftar Order Selesai'}
+            {activeMenu === 'dashboard' && 'Dashboard Keuangan'}
+            {activeMenu === 'pos' && 'Mesin Kasir (POS)'}
+            {activeMenu === 'active_orders' && 'Daftar Order Aktif'}
+            {activeMenu === 'products' && 'Kelola Menu Produk'}
+          </h1>
+          <p className="text-gray-500 text-sm mt-0.5">
+            {activeMenu === 'completed_orders'
+              ? 'Kelola riwayat transaksi dan cetak struk penjualan harian'
+              : 'Sistem operasional UMKM Jajan Times'}
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {activeMenu === 'completed_orders' ? (
+          <CompletedOrders />
+        ) : (
+          <div className="p-12 bg-white rounded-2xl border border-gray-200 text-center text-gray-400">
+            <span className="text-4xl">🛠️</span>
+            <p className="mt-2 text-sm font-semibold">
+              Halaman ini sedang dikerjakan oleh partner tim (Naufal / DS).
+            </p>
+          </div>
+        )}
+      </main>
+    </div>
+  );
 }
-
-export default App
