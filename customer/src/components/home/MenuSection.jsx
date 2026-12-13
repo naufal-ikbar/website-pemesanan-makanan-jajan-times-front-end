@@ -1,11 +1,13 @@
-import favorites from '../../data/favorites.js';
 import { Badge } from '@/components/ui/badge';
 import { ArrowRight } from 'lucide-react';
 import ScrollReveal from './ScrollReveal.jsx';
 import MenuCard from '../MenuCard.jsx';
 import { Link } from 'react-router-dom';
+import useProducts from '../../hooks/useProducts.js';
 
 function MenuSection() {
+  const { products, isLoading, error } = useProducts();
+
   return (
     <section
       id="menu"
@@ -36,9 +38,12 @@ function MenuSection() {
         className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
         animation="animate-fade-in-up animate-duration-1000 animate-ease-out animate-delay-150"
       >
-        {favorites.map((item) => (
-          <MenuCard key={item.name} item={item} />
-        ))}
+        {isLoading && <p className="col-span-full text-[#806756]">Memuat produk...</p>}
+        {error && <p role="alert" className="col-span-full text-red-700">{error}</p>}
+        {!isLoading && !error && products.length === 0 && (
+          <p className="col-span-full text-[#806756]">Belum ada produk yang tersedia.</p>
+        )}
+        {!error && products.map((item) => <MenuCard key={item.id} item={item} />)}
       </ScrollReveal>
     </section>
   );

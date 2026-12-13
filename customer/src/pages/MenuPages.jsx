@@ -1,9 +1,10 @@
 import { ArrowRight } from 'lucide-react';
 import MenuCard from '../components/MenuCard.jsx';
-import Footer from '../components/layout/Footer.jsx';
-import favorites from '../data/favorites.js';
+import useProducts from '../hooks/useProducts.js';
 
 export default function MenuPages() {
+  const { products, isLoading, error } = useProducts();
+
   return (
     <div className="min-h-screen overflow-hidden bg-[#fffaf2] text-[#3d2116]" id="menu">
       <section className="relative isolate">
@@ -41,17 +42,18 @@ export default function MenuPages() {
             </p>
             <h2 className="mt-1 text-2xl font-black sm:text-3xl">Menu favorit</h2>
           </div>
-          <span className="text-sm font-semibold text-[#92745e]">{favorites.length} pilihan</span>
+          <span className="text-sm font-semibold text-[#92745e]">{products.length} pilihan</span>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {favorites.map((item) => (
-            <MenuCard key={item.name} item={item} />
-          ))}
+          {isLoading && <p className="col-span-full text-[#806756]">Memuat produk...</p>}
+          {error && <p role="alert" className="col-span-full text-red-700">{error}</p>}
+          {!isLoading && !error && products.length === 0 && (
+            <p className="col-span-full text-[#806756]">Belum ada produk yang tersedia.</p>
+          )}
+          {!error && products.map((item) => <MenuCard key={item.id} item={item} />)}
         </div>
       </section>
-
-      <Footer />
     </div>
   );
 }
