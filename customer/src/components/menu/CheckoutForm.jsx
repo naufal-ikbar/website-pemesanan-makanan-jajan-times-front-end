@@ -48,7 +48,7 @@ export default function CheckoutForm({ item, formattedPrice, onClose, onBack }) 
 
       <div className="mt-5 grid gap-4">
         <label className="grid gap-1.5 text-sm font-semibold">
-          Nama pemesan
+          Nama Pelanggan
           <input
             type="text"
             name="customerName"
@@ -56,6 +56,7 @@ export default function CheckoutForm({ item, formattedPrice, onClose, onBack }) 
             required
             maxLength={100}
             className="rounded-xl border border-[#ead9c5] px-3 py-2.5 font-normal outline-none transition focus:border-[#b32624] focus:ring-2 focus:ring-[#b32624]/15"
+            placeholder="Masukkan nama anda"
           />
         </label>
 
@@ -70,6 +71,7 @@ export default function CheckoutForm({ item, formattedPrice, onClose, onBack }) 
             title="Masukkan nomor telepon yang valid."
             required
             className="rounded-xl border border-[#ead9c5] px-3 py-2.5 font-normal outline-none transition focus:border-[#b32624] focus:ring-2 focus:ring-[#b32624]/15"
+            placeholder="Masukkan nomor WhatsApp anda"
           />
         </label>
 
@@ -88,7 +90,7 @@ export default function CheckoutForm({ item, formattedPrice, onClose, onBack }) 
         </label>
 
         <label className="grid gap-1.5 text-sm font-semibold">
-          Catatan pesanan <span className="font-normal text-[#806756]">(opsional)</span>
+          Catatan pesanan <span className="font-normal text-[#806756]">(opsional / wajib jika custom)</span>
           <textarea
             name="notes"
             rows="3"
@@ -97,11 +99,6 @@ export default function CheckoutForm({ item, formattedPrice, onClose, onBack }) 
           />
         </label>
       </div>
-
-      <p className="mt-4 text-xs leading-5 text-[#806756]">
-        Pembayaran belum diproses. Integrasi payment gateway akan ditambahkan pada tahap
-        berikutnya.
-      </p>
 
       {checkoutSubmitted && (
         <p
