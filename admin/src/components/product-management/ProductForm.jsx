@@ -207,7 +207,7 @@ export default function ProductForm({ product, categories, onClose, onSave, isSa
                 <img
                   src={form.image}
                   alt="Pratinjau gambar produk"
-                  className="h-16 w-16 rounded-lg border border-gray-200 object-cover"
+                  className="h-auto w-16 rounded-lg border border-gray-200 object-cover"
                 />
                 <button
                   type="button"

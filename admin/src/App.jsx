@@ -13,10 +13,12 @@ function readStoredUser() {
 
 function App() {
   const [user, setUser] = useState(readStoredUser);
+  const [authNotice, setAuthNotice] = useState('');
 
-  const handleLogout = () => {
+  const handleLogout = (notice = '') => {
     localStorage.removeItem('jajan_times_token');
     localStorage.removeItem('jajan_times_user');
+    setAuthNotice(notice);
     setUser(null);
   };
 
@@ -24,7 +26,15 @@ function App() {
     return <Dashboard user={user} onLogout={handleLogout} />;
   }
 
-  return <Login onLoginSuccess={setUser} />;
+  return (
+    <Login
+      onLoginSuccess={(loggedInUser) => {
+        setAuthNotice('');
+        setUser(loggedInUser);
+      }}
+      noticeMessage={authNotice}
+    />
+  );
 }
 
 export default App;

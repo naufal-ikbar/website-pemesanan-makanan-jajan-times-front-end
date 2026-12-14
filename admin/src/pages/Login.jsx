@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function Login({ onLoginSuccess }) {
+export default function Login({ onLoginSuccess, noticeMessage = '' }) {
   const [role, setRole] = useState('admin');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -36,6 +36,7 @@ export default function Login({ onLoginSuccess }) {
 
       localStorage.setItem('jajan_times_token', data.token);
       localStorage.setItem('jajan_times_user', JSON.stringify(data.user));
+      setSuccessMessage('');
 
       if (onLoginSuccess) {
         onLoginSuccess(data.user);
@@ -120,6 +121,11 @@ export default function Login({ onLoginSuccess }) {
           {successMessage && (
             <div className="mb-4 p-3 bg-green-50 border-l-4 border-green-600 text-green-800 text-sm rounded-r-lg">
               {successMessage}
+            </div>
+          )}
+          {noticeMessage && (
+            <div className="mb-4 rounded-r-lg border-l-4 border-amber-500 bg-amber-50 p-3 text-sm text-amber-800">
+              {noticeMessage}
             </div>
           )}
 

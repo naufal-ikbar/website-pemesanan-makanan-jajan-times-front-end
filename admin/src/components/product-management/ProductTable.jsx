@@ -22,7 +22,9 @@ export default function ProductTable({
             {products.length === 0 ? 'Belum ada produk.' : 'Produk tidak ditemukan.'}
           </p>
           <p className="mt-1 text-sm text-gray-500">
-            {products.length === 0 ? 'Tambahkan produk untuk mulai mengelola menu.' : 'Ubah kata pencarian atau filter.'}
+            {products.length === 0
+              ? 'Tambahkan produk untuk mulai mengelola menu.'
+              : 'Ubah kata pencarian atau filter.'}
           </p>
         </div>
       ) : (
@@ -46,15 +48,22 @@ export default function ProductTable({
                       {product.image ? (
                         <img
                           src={product.image}
-                          alt=""
-                          className="h-11 w-11 rounded-lg border border-gray-100 object-cover"
+                          alt="Gambar Produk makanan"
+                          className="h-auto w-16 rounded-lg border border-gray-100 object-cover"
                         />
                       ) : (
-                        <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-50 text-lg" aria-hidden="true">🍽️</span>
+                        <span
+                          className="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-50 text-lg"
+                          aria-hidden="true"
+                        >
+                          🍽️
+                        </span>
                       )}
                       <div className="min-w-0">
                         <p className="font-bold text-gray-900">{product.name}</p>
-                        <p className="max-w-xs truncate text-xs text-gray-500">{product.description || 'Tanpa deskripsi'}</p>
+                        <p className="max-w-xs truncate text-xs text-gray-500">
+                          {product.description || 'Tanpa deskripsi'}
+                        </p>
                         {product.is_customizable && (
                           <span className="mt-1 inline-block rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
                             Dapat dikustomisasi
@@ -64,14 +73,20 @@ export default function ProductTable({
                     </div>
                   </td>
                   <td className="px-5 py-3.5 text-gray-600">{product.category_name}</td>
-                  <td className="px-5 py-3.5 font-bold text-gray-900">{formatCurrency.format(Number(product.price))}</td>
+                  <td className="px-5 py-3.5 font-bold text-gray-900">
+                    {formatCurrency.format(Number(product.price))}
+                  </td>
                   <td className="px-5 py-3.5 text-gray-600">
                     {product.production_type === 'ready' ? 'Siap tersedia' : 'Berdasarkan pesanan'}
                   </td>
                   <td className="px-5 py-3.5">
-                    <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${
-                      product.is_available ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'
-                    }`}>
+                    <span
+                      className={`rounded-full px-2.5 py-1 text-xs font-bold ${
+                        product.is_available
+                          ? 'bg-green-100 text-green-800'
+                          : 'bg-gray-100 text-gray-600'
+                      }`}
+                    >
                       {product.is_available ? 'Tersedia' : 'Tidak tersedia'}
                     </span>
                   </td>
