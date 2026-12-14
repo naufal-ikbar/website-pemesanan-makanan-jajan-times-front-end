@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import CompletedOrders from '../components/CompletedOrders';
+import ProductManagement from '../components/ProductManagement';
 import Sidebar from '../components/Sidebar';
 
 const menuPages = {
@@ -47,6 +48,8 @@ export default function Dashboard({ user, onLogout }) {
 
         {activeMenu === 'completed_orders' ? (
           <CompletedOrders />
+        ) : activeMenu === 'products' ? (
+          <ProductManagement user={user} />
         ) : (
           <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-gray-400 sm:p-12">
             <span className="text-4xl" aria-hidden="true">🛠️</span>
