@@ -8,6 +8,10 @@ export default function Sidebar({
   role = 'Admin',
 }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isProductMenuOpen, setIsProductMenuOpen] = useState(
+    ['products', 'stocks', 'categories'].includes(activeMenu),
+  );
+  const isAdmin = role === 'Admin Toko';
   const menuItems = [
     {
       id: 'dashboard',
@@ -69,6 +73,15 @@ export default function Sidebar({
     {
       id: 'products',
       label: 'Kelola Menu Produk',
+      children: [
+        { id: 'products', label: 'Produk' },
+        ...(isAdmin
+          ? [
+              { id: 'stocks', label: 'Stok' },
+              { id: 'categories', label: 'Kategori' },
+            ]
+          : []),
+      ],
       icon: (
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path
@@ -163,37 +176,84 @@ export default function Sidebar({
             </p>
 
             {menuItems.map((item) => {
-              const isActive = activeMenu === item.id;
+              const isProductGroup = Boolean(item.children);
+              const isActive = isProductGroup
+                ? item.children.some((child) => child.id === activeMenu)
+                : activeMenu === item.id;
               return (
-                <button
-                  key={item.id}
-                  onClick={() => {
-                    setActiveMenu(item.id);
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-sm font-semibold transition-all duration-150 ${
-                    isActive
-                      ? 'bg-[#9B1B1E] text-white shadow-md shadow-red-900/20'
-                      : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
-                  }`}
-                >
-                  <span className="flex items-center gap-3">
-                    <span className={isActive ? 'text-[#FBBF24]' : 'text-gray-400'}>
-                      {item.icon}
+                <div key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (isProductGroup) {
+                        setIsProductMenuOpen((isOpen) => !isOpen);
+                        return;
+                      }
+                      setActiveMenu(item.id);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    aria-expanded={isProductGroup ? isProductMenuOpen : undefined}
+                    className={`flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-sm font-semibold transition-all duration-150 ${
+                      isActive
+                        ? 'bg-[#9B1B1E] text-white shadow-md shadow-red-900/20'
+                        : 'text-gray-600 hover:bg-gray-100 hover:text-gray-900'
+                    }`}
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className={isActive ? 'text-[#FBBF24]' : 'text-gray-400'}>
+                        {item.icon}
+                      </span>
+                      <span>{item.label}</span>
                     </span>
-                    <span>{item.label}</span>
-                  </span>
 
-                  {item.badge && (
-                    <span
-                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                        isActive ? 'bg-[#FBBF24] text-[#9B1B1E]' : 'bg-green-100 text-green-700'
-                      }`}
-                    >
-                      {item.badge}
-                    </span>
+                    {item.badge && (
+                      <span
+                        className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                          isActive ? 'bg-[#FBBF24] text-[#9B1B1E]' : 'bg-green-100 text-green-700'
+                        }`}
+                      >
+                        {item.badge}
+                      </span>
+                    )}
+                    {isProductGroup && (
+                      <svg
+                        className={`h-4 w-4 transition-transform ${isProductMenuOpen ? 'rotate-180' : ''}`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                        aria-hidden="true"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m6 9 6 6 6-6" />
+                      </svg>
+                    )}
+                  </button>
+                  {isProductGroup && isProductMenuOpen && (
+                    <div className="ml-5 mt-1 space-y-1 border-l border-gray-200 pl-4">
+                      {item.children.map((child) => {
+                        const isChildActive = activeMenu === child.id;
+                        return (
+                          <button
+                            key={child.id}
+                            type="button"
+                            onClick={() => {
+                              setActiveMenu(child.id);
+                              setIsProductMenuOpen(true);
+                              setIsMobileMenuOpen(false);
+                            }}
+                            aria-current={isChildActive ? 'page' : undefined}
+                            className={`w-full rounded-lg px-3 py-2 text-left text-sm font-semibold transition ${
+                              isChildActive
+                                ? 'bg-red-50 text-[#9B1B1E]'
+                                : 'text-gray-500 hover:bg-gray-50 hover:text-gray-900'
+                            }`}
+                          >
+                            {child.label}
+                          </button>
+                        );
+                      })}
+                    </div>
                   )}
-                </button>
+                </div>
               );
             })}
           </nav>

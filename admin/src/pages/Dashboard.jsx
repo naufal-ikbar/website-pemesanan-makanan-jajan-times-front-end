@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import CategoryManagement from '../components/CategoryManagement';
 import CompletedOrders from '../components/CompletedOrders';
 import ProductManagement from '../components/ProductManagement';
 import Sidebar from '../components/Sidebar';
+import StockManagement from '../components/StockManagement';
 
 const menuPages = {
   dashboard: {
@@ -22,7 +24,15 @@ const menuPages = {
   },
   products: {
     title: 'Kelola Menu Produk',
-    description: 'Sistem operasional UMKM Jajan Times',
+    description: 'Tambah dan atur informasi produk.',
+  },
+  stocks: {
+    title: 'Kelola Stok',
+    description: 'Pantau dan perbarui jumlah stok produk.',
+  },
+  categories: {
+    title: 'Kelola Kategori',
+    description: 'Tambah, ubah, dan hapus kategori produk.',
   },
 };
 
@@ -50,6 +60,10 @@ export default function Dashboard({ user, onLogout }) {
           <CompletedOrders />
         ) : activeMenu === 'products' ? (
           <ProductManagement user={user} onAuthExpired={onLogout} />
+        ) : activeMenu === 'stocks' ? (
+          <StockManagement onAuthExpired={onLogout} />
+        ) : activeMenu === 'categories' ? (
+          <CategoryManagement onAuthExpired={onLogout} />
         ) : (
           <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-gray-400 sm:p-12">
             <span className="text-4xl" aria-hidden="true">🛠️</span>

@@ -29,10 +29,11 @@ export default function ProductTable({
         </div>
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full min-w-195 text-left text-sm">
+          <table className="w-full min-w-220 text-left text-sm">
             <thead className="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500">
               <tr>
-                <th className="px-5 py-3 font-bold">Produk</th>
+                <th className="px-5 py-3 font-bold">Nama Produk</th>
+                <th className="px-5 py-3 font-bold">Deskripsi</th>
                 <th className="px-5 py-3 font-bold">Kategori</th>
                 <th className="px-5 py-3 font-bold">Harga</th>
                 <th className="px-5 py-3 font-bold">Produksi</th>
@@ -48,21 +49,20 @@ export default function ProductTable({
                       {product.image ? (
                         <img
                           src={product.image}
-                          alt="Gambar Produk makanan"
-                          className="h-auto w-16 rounded-lg border border-gray-100 object-cover"
+                          alt=""
+                          className="h-auto w-16 shrink-0 rounded-lg border border-gray-100 object-cover"
                         />
                       ) : (
                         <span
-                          className="flex h-11 w-11 items-center justify-center rounded-lg bg-amber-50 text-lg"
+                          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-lg"
                           aria-hidden="true"
                         >
                           🍽️
                         </span>
                       )}
                       <div className="min-w-0">
-                        <p className="font-bold text-gray-900">{product.name}</p>
-                        <p className="max-w-xs truncate text-xs text-gray-500">
-                          {product.description || 'Tanpa deskripsi'}
+                        <p className="truncate font-bold text-gray-900" title={product.name}>
+                          {product.name}
                         </p>
                         {product.is_customizable && (
                           <span className="mt-1 inline-block rounded bg-blue-50 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
@@ -71,6 +71,11 @@ export default function ProductTable({
                         )}
                       </div>
                     </div>
+                  </td>
+                  <td className="max-w-xs whitespace-normal break-words px-5 py-3.5 text-gray-600">
+                    <p>
+                      {product.description || 'Tanpa deskripsi'}
+                    </p>
                   </td>
                   <td className="px-5 py-3.5 text-gray-600">{product.category_name}</td>
                   <td className="px-5 py-3.5 font-bold text-gray-900">
