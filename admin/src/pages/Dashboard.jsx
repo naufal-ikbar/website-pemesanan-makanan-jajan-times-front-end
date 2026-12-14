@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import CategoryManagement from '../components/CategoryManagement';
 import CompletedOrders from '../components/CompletedOrders';
 import ProductManagement from '../components/ProductManagement';
@@ -36,15 +36,58 @@ const menuPages = {
   },
 };
 
+const menuRoutes = {
+  dashboard: '#/dashboard',
+  pos: '#/orders/new',
+  active_orders: '#/orders/active',
+  completed_orders: '#/orders/completed',
+  products: '#/products/menu',
+  stocks: '#/products/stocks',
+  categories: '#/products/categories',
+};
+
+function getMenuFromHash() {
+  const activeMenu = Object.keys(menuRoutes).find(
+    (menuId) => menuRoutes[menuId] === window.location.hash,
+  );
+  return activeMenu ?? 'completed_orders';
+}
+
 export default function Dashboard({ user, onLogout }) {
-  const [activeMenu, setActiveMenu] = useState('completed_orders');
+  const [activeMenu, setActiveMenu] = useState(getMenuFromHash);
   const currentPage = menuPages[activeMenu] ?? menuPages.completed_orders;
+
+  const navigateToMenu = useCallback((menuId) => {
+    const route = menuRoutes[menuId];
+    if (!route) return;
+
+    setActiveMenu(menuId);
+    if (window.location.hash !== route) {
+      window.location.hash = route;
+    }
+  }, []);
+
+  useEffect(() => {
+    const syncMenuWithHash = () => {
+      const menuId = getMenuFromHash();
+      setActiveMenu(menuId);
+
+      const route = menuRoutes[menuId];
+      if (window.location.hash !== route) {
+        window.location.hash = route;
+      }
+    };
+
+    syncMenuWithHash();
+    window.addEventListener('hashchange', syncMenuWithHash);
+    return () => window.removeEventListener('hashchange', syncMenuWithHash);
+  }, []);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#FAF8F5] md:flex-row">
       <Sidebar
         activeMenu={activeMenu}
-        setActiveMenu={setActiveMenu}
+        setActiveMenu={navigateToMenu}
         onLogout={onLogout}
         adminName={user?.username || user?.name || 'Admin Jajan'}
         role={user?.role === 'admin' ? 'Admin Toko' : 'Kasir Toko'}
