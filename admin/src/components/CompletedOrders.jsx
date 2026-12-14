@@ -258,7 +258,7 @@ export default function CompletedOrders() {
       {/* 3. TABEL KASIR MODERN */}
       <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
         <div className="max-w-full overflow-x-auto">
-          <table className="w-full min-w-[900px] text-left text-sm text-gray-600">
+          <table className="w-full min-w-225 text-left text-sm text-gray-600">
             <thead className="bg-[#FAF8F5] text-xs font-bold uppercase text-gray-500 border-b border-gray-200 tracking-wider">
               <tr>
                 <th className="py-4 px-6">ID Order</th>

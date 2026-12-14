@@ -72,10 +72,8 @@ export default function ProductTable({
                       </div>
                     </div>
                   </td>
-                  <td className="max-w-xs whitespace-normal break-words px-5 py-3.5 text-gray-600">
-                    <p>
-                      {product.description || 'Tanpa deskripsi'}
-                    </p>
+                  <td className="max-w-xs whitespace-normal wrap-break-word px-5 py-3.5 text-gray-600">
+                    <p>{product.description || 'Tanpa deskripsi'}</p>
                   </td>
                   <td className="px-5 py-3.5 text-gray-600">{product.category_name}</td>
                   <td className="px-5 py-3.5 font-bold text-gray-900">

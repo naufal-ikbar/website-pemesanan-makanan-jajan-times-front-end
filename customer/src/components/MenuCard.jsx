@@ -31,34 +31,37 @@ export default function MenuCard({ item }) {
   };
 
   return (
-    <article className="group rounded-3xl border border-[#f0e2d0] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
+    <article className="mt-3 flex flex-col  gap-4 rounded-3xl border border-[#f0e2d0] bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-xl">
       <img
         src={productImage}
         alt={item.name}
-        className="aspect-[1.35] w-full rounded-2xl bg-[#f5e1c4] object-cover transition-transform group-hover:scale-[1.02]"
+        className="aspect-[1.35] h-auto w-full rounded-2xl bg-[#f5e1c4] object-cover transition-transform group-hover:scale-[1.02]"
       />
 
-      <div className="mt-5 flex items-start justify-between gap-3">
-        <div>
+      <div className="flex flex-1 items-stretch justify-between gap-3">
+        <div className="flex min-w-0 flex-1 flex-col">
           <h3 className="text-lg font-extrabold">{item.name}</h3>
-          <p className="mt-1 text-sm text-[#806756]">{item.description}</p>
+          <p className="mt-1 flex-1 wrap-break-word text-sm text-[#806756]">
+            {item.description}
+          </p>
         </div>
 
-        <span aria-hidden="true" className="text-xl text-[#b32624]">
+        <span aria-hidden="true" className="self-start text-xl text-[#b32624]">
           ♡
         </span>
       </div>
+      <div>
+        <span
+          className={`inline-flex w-fit rounded-full px-3 py-1.5 text-xs font-bold ${
+            item.is_available ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+          }`}
+        >
+          {item.is_available ? 'Tersedia' : 'Tidak tersedia'}
+        </span>
+        <p className="mt-3 font-extrabold text-[#b32624]">{formattedPrice}</p>
+      </div>
 
-      <span
-        className={`mt-3 inline-block rounded-full px-3 py-1.5 text-right text-xs font-bold ${
-          item.is_available ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
-        }`}
-      >
-        {item.is_available ? 'Tersedia' : 'Tidak tersedia'}
-      </span>
-      <p className="mt-3 font-extrabold text-[#b32624]">{formattedPrice}</p>
-
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="flex justify-between items-center ">
         <button
           type="button"
           onClick={handleAddToCart}
@@ -72,10 +75,14 @@ export default function MenuCard({ item }) {
           onClick={() => setActiveModal('details')}
           className="rounded-xl bg-[#b32624] px-3 py-2.5 text-sm font-bold text-white transition hover:bg-[#85201c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b32624]"
         >
-          Detail
+          Detail Product
         </button>
       </div>
-      {storageError && <p role="alert" className="mt-2 text-xs text-rose-700">{storageError}</p>}
+      {storageError && (
+        <p role="alert" className="mt-2 text-xs text-rose-700">
+          {storageError}
+        </p>
+      )}
 
       {activeModal === 'details' && (
         <ProductDetailsModal

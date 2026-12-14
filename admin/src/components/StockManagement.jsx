@@ -135,7 +135,7 @@ export default function StockManagement({ onAuthExpired }) {
           </p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[36rem] text-left text-sm">
+            <table className="w-full min-w-xl text-left text-sm">
               <thead className="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500">
                 <tr>
                   <th className="px-5 py-3 font-bold">Produk</th>

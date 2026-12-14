@@ -43,7 +43,7 @@ export default function LocationPages() {
               allowFullScreen
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
-              className="block h-[360px] w-full sm:h-[450px] lg:h-[520px]"
+              className="block h-90 w-full sm:h-112.5 lg:h-130"
             />
           </div>
 

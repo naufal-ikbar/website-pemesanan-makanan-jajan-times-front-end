@@ -16,7 +16,7 @@ export default function CartPage() {
 
   return (
     <div className="min-h-screen bg-[#fffaf2] text-[#3d2116]">
-      <section className="relative isolate overflow-hidden border-b border-[#f0e2d0] bg-gradient-to-br from-[#fff3dc] via-[#fffaf2] to-[#fbe6d9]">
+      <section className="relative isolate overflow-hidden border-b border-[#f0e2d0] bg-linear-to-br from-[#fff3dc] via-[#fffaf2] to-[#fbe6d9]">
         <div className="absolute -right-20 -top-24 -z-10 h-80 w-80 rounded-full bg-[#f7d88e]/35 blur-3xl" />
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
           <Link

@@ -32,7 +32,7 @@ function HeroSection() {
                   <Link
                     to="/menu"
                     color="red"
-                    className="rounded-full !bg-[#b32624] px-5 py-1 text-base font-bold !text-white hover:!bg-[#921d1c]"
+                    className="rounded-full bg-[#b32624]! px-5 py-1 text-base font-bold text-white! hover:bg-[#921d1c]!"
                   >
                     Lihat menu
                     <span aria-hidden="true" className="ml-2">
@@ -44,7 +44,7 @@ function HeroSection() {
                     target="_blank"
                     rel="noreferrer"
                     color="light"
-                    className="rounded-full border border-[#ead9c5] !bg-white/80 px-5 py-1 text-base font-bold !text-[#075E54] hover:!bg-[#fff3df] hover:!border-[#b32624]"
+                    className="rounded-full border border-[#ead9c5] bg-white/80! px-5 py-1 text-base font-bold text-[#075E54]! hover:bg-[#fff3df]! hover:border-[#b32624]!"
                   >
                     Tanya via WhatsApp
                     <span aria-hidden="true">
@@ -69,7 +69,7 @@ function HeroSection() {
               </ScrollReveal>
 
               <ScrollReveal
-                className="relative mx-auto w-full max-w-[500px]"
+                className="relative mx-auto w-full max-w-125"
                 animation="animate-zoom-in animate-duration-1000 animate-ease-out animate-delay-150"
               >
                 <div className="absolute -right-4 -top-5 z-10 rounded-2xl bg-[#f6c94e] px-4 py-3 text-center shadow-lg shadow-[#6b341d]/10 sm:-right-7">

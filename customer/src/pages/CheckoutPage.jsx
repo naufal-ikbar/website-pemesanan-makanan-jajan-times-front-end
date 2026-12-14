@@ -13,7 +13,7 @@ export default function CheckoutPage() {
 
   return (
     <div className="min-h-screen bg-[#fffaf2] text-[#3d2116]">
-      <section className="border-b border-[#f0e2d0] bg-gradient-to-br from-[#fff3dc] via-[#fffaf2] to-[#fbe6d9]">
+      <section className="border-b border-[#f0e2d0] bg-linear-to-br from-[#fff3dc] via-[#fffaf2] to-[#fbe6d9]">
         <div className="mx-auto max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
           <Link
             to="/keranjang"
