@@ -1,397 +1,290 @@
-import { memo, useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { requestOrders } from '../services/orderApi';
 
-const formatCurrency = new Intl.NumberFormat('id-ID').format;
+const formatCurrency = (value) =>
+  new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 }).format(Number(value) || 0);
 
-// Data riwayat transaksi realistis menggunakan menu asli Jajan Times
-const INITIAL_ORDERS = [
-  {
-    id: 'JT-2610-012',
-    time: '14:35 WIB',
-    customer: 'Meja 3',
-    type: 'Dine-In',
-    paymentMethod: 'QRIS',
-    status: 'Selesai',
-    items: [
-      { name: 'Mie Mentai Toping (Lvl 2)', qty: 2, price: 14000 },
-      { name: 'Dimsum Keju Chili Oil', qty: 1, price: 10000 },
-      { name: 'Chewy Dubai', qty: 1, price: 17000 },
-    ],
-    total: 55000,
-    cashReceived: 55000,
-    cashChange: 0,
-  },
-  {
-    id: 'JT-2610-011',
-    time: '14:15 WIB',
-    customer: 'Kak Siska (Online)',
-    type: 'Takeaway',
-    paymentMethod: 'Cash',
-    status: 'Selesai',
-    items: [
-      { name: 'Miehuy (Lvl 1)', qty: 1, price: 10000 },
-      { name: 'CheeseCake Brownies', qty: 2, price: 11000 },
-    ],
-    total: 32000,
-    cashReceived: 50000,
-    cashChange: 18000,
-  },
-  {
-    id: 'JT-2610-010',
-    time: '13:50 WIB',
-    customer: 'Meja 1',
-    type: 'Dine-In',
-    paymentMethod: 'QRIS',
-    status: 'Selesai',
-    items: [
-      { name: 'Pangsit Tulang Rangu (Lvl 3)', qty: 1, price: 10000 },
-      { name: 'Cireng Chili Oil Keju & Ayam', qty: 1, price: 10000 },
-      { name: 'Dimsum Keju Mentai', qty: 1, price: 12000 },
-    ],
-    total: 32000,
-    cashReceived: 32000,
-    cashChange: 0,
-  },
-  {
-    id: 'JT-2610-009',
-    time: '13:20 WIB',
-    customer: 'Ibu Rina (Pesanan Brownies)',
-    type: 'Takeaway',
-    paymentMethod: 'Cash',
-    status: 'Selesai',
-    items: [
-      { name: 'Fudgy Brownies Sedang (20x10)', qty: 1, price: 38000 },
-      { name: 'Mango Sticky Rice', qty: 1, price: 15000 },
-    ],
-    total: 53000,
-    cashReceived: 60000,
-    cashChange: 7000,
-  },
-  {
-    id: 'JT-2610-008',
-    time: '12:45 WIB',
-    customer: 'Meja 5',
-    type: 'Dine-In',
-    paymentMethod: 'Cash',
-    status: 'Selesai',
-    items: [
-      { name: 'Kebab Ayammix Pedas', qty: 2, price: 10000 },
-      { name: 'Sebring Jaat Gurih', qty: 1, price: 5000 },
-    ],
-    total: 25000,
-    cashReceived: 30000,
-    cashChange: 5000,
-  },
-];
+const formatDate = (value) =>
+  value
+    ? new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }).format(
+        new Date(value),
+      )
+    : '-';
 
-const ORDER_SUMMARY = INITIAL_ORDERS.reduce(
-  (summary, order) => {
-    summary.totalIncome += order.total;
-    if (order.paymentMethod === 'Cash') {
-      summary.totalCash += order.total;
-    } else if (order.paymentMethod === 'QRIS') {
-      summary.totalQRIS += order.total;
-    }
-    return summary;
-  },
-  { totalIncome: 0, totalCash: 0, totalQRIS: 0 },
-);
+const getPaymentLabel = (order) => {
+  if (order.payment_provider === 'manual') return 'Tunai';
+  return order.payment_type
+    ? `Midtrans (${order.payment_type.toUpperCase()})`
+    : 'Midtrans';
+};
 
-const OrderRow = memo(function OrderRow({ order, onSelect }) {
-  return (
-    <tr className="hover:bg-red-50/20 transition-colors">
-      <td className="py-4 px-6 font-bold text-gray-900">{order.id}</td>
-      <td className="py-4 px-6 text-gray-500 text-xs">{order.time}</td>
-      <td className="py-4 px-6">
-        <div className="font-bold text-gray-800">{order.customer}</div>
-        <span className="text-[10px] text-gray-400 font-semibold uppercase">{order.type}</span>
-      </td>
-      <td className="py-4 px-6 text-xs text-gray-600 max-w-xs truncate">
-        {order.items.map((item) => `${item.qty}x ${item.name}`).join(', ')}
-      </td>
-      <td className="py-4 px-6">
-        <span
-          className={`text-[11px] font-bold px-2.5 py-1 rounded-md ${
-            order.paymentMethod === 'Cash'
-              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-              : 'bg-blue-50 text-blue-700 border border-blue-200'
-          }`}
-        >
-          {order.paymentMethod}
-        </span>
-      </td>
-      <td className="py-4 px-6 font-black text-gray-900">Rp{formatCurrency(order.total)}</td>
-      <td className="py-4 px-6 text-center">
-        <span className="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full inline-flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-          {order.status}
-        </span>
-      </td>
-      <td className="py-4 px-6 text-right">
-        <button
-          onClick={() => onSelect(order)}
-          className="px-3.5 py-2 bg-gray-100 hover:bg-[#9B1B1E] hover:text-white text-gray-700 text-xs font-bold rounded-xl transition duration-150 inline-flex items-center gap-1.5 shadow-sm"
-        >
-          <span>🧾</span>
-          <span>Struk</span>
-        </button>
-      </td>
-    </tr>
-  );
-});
+function isToday(value) {
+  return value && new Date(value).toDateString() === new Date().toDateString();
+}
 
-export default function CompletedOrders() {
-  const [selectedOrder, setSelectedOrder] = useState(null); // Menyimpan order yang struknya sedang dilihat
+export default function CompletedOrders({ onAuthExpired }) {
+  const [orders, setOrders] = useState([]);
+  const [selectedOrder, setSelectedOrder] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterPayment, setFilterPayment] = useState('ALL');
+  const [isLoading, setIsLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  // Filter pencarian dan metode bayar
+  const loadOrders = useCallback(async () => {
+    setIsLoading(true);
+    setErrorMessage('');
+    try {
+      const data = await requestOrders('', {}, onAuthExpired);
+      setOrders(data.orders.filter((order) => order.status === 'completed'));
+    } catch (error) {
+      setErrorMessage(error.message || 'Gagal memuat pesanan selesai');
+    } finally {
+      setIsLoading(false);
+    }
+  }, [onAuthExpired]);
+
+  useEffect(() => {
+    let isCurrent = true;
+    requestOrders('', {}, onAuthExpired)
+      .then((data) => {
+        if (isCurrent) setOrders(data.orders.filter((order) => order.status === 'completed'));
+      })
+      .catch((error) => {
+        if (isCurrent) setErrorMessage(error.message || 'Gagal memuat pesanan selesai');
+      })
+      .finally(() => {
+        if (isCurrent) setIsLoading(false);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [onAuthExpired]);
+
+  const todayOrders = useMemo(() => orders.filter((order) => isToday(order.completed_at || order.created_at)), [orders]);
+  const todayIncome = todayOrders.reduce((sum, order) => sum + Number(order.total_amount), 0);
+  const todayCash = todayOrders
+    .filter((order) => order.payment_provider === 'manual')
+    .reduce((sum, order) => sum + Number(order.total_amount), 0);
+  const todayOnline = todayOrders
+    .filter((order) => order.payment_provider === 'midtrans')
+    .reduce((sum, order) => sum + Number(order.total_amount), 0);
+
   const filteredOrders = useMemo(() => {
-    const normalizedSearch = searchTerm.toLowerCase();
-    return INITIAL_ORDERS.filter((order) => {
+    const normalizedSearch = searchTerm.trim().toLowerCase();
+    return orders.filter((order) => {
       const matchesSearch =
-        order.id.toLowerCase().includes(normalizedSearch) ||
-        order.customer.toLowerCase().includes(normalizedSearch);
-      const matchesPayment = filterPayment === 'ALL' || order.paymentMethod === filterPayment;
+        order.order_number.toLowerCase().includes(normalizedSearch) ||
+        order.customer_name.toLowerCase().includes(normalizedSearch) ||
+        order.customer_phone.includes(normalizedSearch);
+      const matchesPayment =
+        filterPayment === 'ALL' ||
+        (filterPayment === 'CASH' && order.payment_provider === 'manual') ||
+        (filterPayment === 'MIDTRANS' && order.payment_provider === 'midtrans');
       return matchesSearch && matchesPayment;
     });
-  }, [searchTerm, filterPayment]);
-  const handleSelectOrder = useCallback((order) => setSelectedOrder(order), []);
-  const { totalIncome, totalCash, totalQRIS } = ORDER_SUMMARY;
-
-  // Fungsi Cetak Struk
-  const handlePrintReceipt = () => {
-    window.print();
-  };
+  }, [orders, searchTerm, filterPayment]);
 
   return (
     <div className="min-w-0 space-y-5 sm:space-y-6">
-      {/* 1. KARTU RINGKASAN KEUANGAN HARI INI */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-gray-400">
-            Total Order Selesai
-          </p>
-          <div className="flex items-baseline justify-between mt-2">
-            <span className="text-xl font-black text-gray-800 sm:text-2xl">
-              {INITIAL_ORDERS.length} Pesanan
-            </span>
-            <span className="text-xs font-bold text-green-700 bg-green-100 px-2.5 py-1 rounded-full">
-              Hari Ini
-            </span>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-          <p className="text-xs font-bold uppercase tracking-wider text-gray-400">
-            Total Pendapatan
-          </p>
-          <div className="flex items-baseline justify-between mt-2">
-            <span className="text-xl font-black text-[#9B1B1E] sm:text-2xl">
-              Rp{formatCurrency(totalIncome)}
-            </span>
-            <span className="text-xs font-bold text-gray-500">Lunas</span>
-          </div>
-        </div>
-
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <SummaryCard label="Order Selesai Hari Ini" value={`${todayOrders.length} Pesanan`} />
+        <SummaryCard label="Pendapatan Hari Ini" value={`Rp${formatCurrency(todayIncome)}`} accent />
         <div className="flex flex-col items-stretch justify-around gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:gap-0 sm:p-5">
           <div className="text-center">
-            <span className="text-xs font-bold text-gray-400 block">Uang Fisik (Cash)</span>
-            <span className="text-base font-black text-emerald-600">
-              Rp{formatCurrency(totalCash)}
-            </span>
+            <span className="block text-xs font-bold text-gray-400">Tunai</span>
+            <span className="text-base font-black text-emerald-600">Rp{formatCurrency(todayCash)}</span>
           </div>
-          <div className="h-px w-full bg-gray-200 sm:h-8 sm:w-px"></div>
+          <div className="h-px w-full bg-gray-200 sm:h-8 sm:w-px" />
           <div className="text-center">
-            <span className="text-xs font-bold text-gray-400 block">Non-Tunai (QRIS)</span>
-            <span className="text-base font-black text-blue-600">
-              Rp{formatCurrency(totalQRIS)}
-            </span>
+            <span className="block text-xs font-bold text-gray-400">Midtrans</span>
+            <span className="text-base font-black text-blue-600">Rp{formatCurrency(todayOnline)}</span>
           </div>
         </div>
       </div>
 
-      {/* 2. FILTER & PENCARIAN */}
-      <div className="flex flex-col items-stretch justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm sm:p-4 md:flex-row md:items-center">
-        {/* Kolom Cari */}
-        <div className="relative w-full md:w-80">
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Cari ID Struk atau nama pembeli..."
-            className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-gray-300 focus:outline-none focus:ring-2 focus:ring-[#9B1B1E]"
-          />
-          <svg
-            className="w-5 h-5 text-gray-400 absolute left-3 top-2.5"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+      <section className="space-y-4 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm sm:p-4">
+        <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+          <label className="relative w-full md:max-w-sm">
+            <span className="sr-only">Cari order selesai</span>
+            <input
+              type="search"
+              value={searchTerm}
+              onChange={(event) => setSearchTerm(event.target.value)}
+              placeholder="Cari nomor order, nama, atau telepon..."
+              className="w-full rounded-xl border border-gray-300 py-2.5 pl-4 pr-3 text-sm focus:border-[#9B1B1E] focus:outline-none focus:ring-2 focus:ring-[#9B1B1E]/20"
             />
-          </svg>
-        </div>
-
-        {/* Filter Tombol Pembayaran */}
-        <div className="flex w-full flex-wrap items-center gap-2 md:w-auto">
-          <span className="mr-1 text-xs font-bold uppercase text-gray-400">Metode:</span>
-          {['ALL', 'Cash', 'QRIS'].map((method) => (
+          </label>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-bold uppercase text-gray-400">Pembayaran:</span>
+            {[
+              ['ALL', 'Semua'],
+              ['CASH', 'Tunai'],
+              ['MIDTRANS', 'Midtrans'],
+            ].map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setFilterPayment(value)}
+                className={`rounded-lg px-3 py-1.5 text-xs font-bold ${
+                  filterPayment === value
+                    ? 'bg-[#9B1B1E] text-white'
+                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
             <button
-              key={method}
-              onClick={() => setFilterPayment(method)}
-              className={`px-3.5 py-1.5 text-xs font-bold rounded-lg transition ${
-                filterPayment === method
-                  ? 'bg-[#9B1B1E] text-white shadow-sm'
-                  : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
+              type="button"
+              onClick={loadOrders}
+              className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-bold text-gray-700 hover:bg-gray-50"
             >
-              {method === 'ALL' ? 'Semua' : method}
+              Muat ulang
             </button>
-          ))}
+          </div>
         </div>
-      </div>
 
-      {/* 3. TABEL KASIR MODERN */}
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <div className="max-w-full overflow-x-auto">
-          <table className="w-full min-w-225 text-left text-sm text-gray-600">
-            <thead className="bg-[#FAF8F5] text-xs font-bold uppercase text-gray-500 border-b border-gray-200 tracking-wider">
-              <tr>
-                <th className="py-4 px-6">ID Order</th>
-                <th className="py-4 px-6">Waktu</th>
-                <th className="py-4 px-6">Pelanggan</th>
-                <th className="py-4 px-6">Ringkasan Item</th>
-                <th className="py-4 px-6">Metode</th>
-                <th className="py-4 px-6">Total Bayar</th>
-                <th className="py-4 px-6 text-center">Status</th>
-                <th className="py-4 px-6 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100 font-medium">
-              {filteredOrders.length === 0 ? (
+        {errorMessage && (
+          <div role="alert" className="flex flex-col gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 sm:flex-row sm:items-center sm:justify-between">
+            <span>{errorMessage}</span>
+            <button type="button" onClick={loadOrders} className="font-bold underline">
+              Coba lagi
+            </button>
+          </div>
+        )}
+
+        <div className="overflow-hidden rounded-xl border border-gray-100">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-225 text-left text-sm text-gray-600">
+              <thead className="border-b border-gray-200 bg-[#FAF8F5] text-xs font-bold uppercase tracking-wider text-gray-500">
                 <tr>
-                  <td colSpan="8" className="text-center py-10 text-gray-400 font-medium">
-                    Tidak ada transaksi selesai yang cocok.
-                  </td>
+                  <th className="px-5 py-4">Nomor Order</th>
+                  <th className="px-5 py-4">Waktu Selesai</th>
+                  <th className="px-5 py-4">Pelanggan</th>
+                  <th className="px-5 py-4">Pesanan</th>
+                  <th className="px-5 py-4">Pembayaran</th>
+                  <th className="px-5 py-4">Total</th>
+                  <th className="px-5 py-4 text-right">Rincian</th>
                 </tr>
-              ) : (
-                filteredOrders.map((order) => (
-                  <OrderRow key={order.id} order={order} onSelect={handleSelectOrder} />
-                ))
-              )}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {isLoading ? (
+                  <tr><td colSpan="7" className="py-10 text-center text-gray-500">Memuat pesanan...</td></tr>
+                ) : filteredOrders.length === 0 ? (
+                  <tr>
+                    <td colSpan="7" className="py-10 text-center text-gray-500">
+                      {orders.length ? 'Tidak ada order yang cocok dengan pencarian.' : 'Belum ada order selesai.'}
+                    </td>
+                  </tr>
+                ) : (
+                  filteredOrders.map((order) => (
+                    <tr key={order.id} className="transition-colors hover:bg-red-50/20">
+                      <td className="whitespace-nowrap px-5 py-4 font-bold text-gray-900">{order.order_number}</td>
+                      <td className="whitespace-nowrap px-5 py-4 text-xs">{formatDate(order.completed_at || order.updated_at)}</td>
+                      <td className="px-5 py-4">
+                        <p className="font-bold text-gray-800">{order.customer_name}</p>
+                        <p className="text-xs text-gray-500">{order.customer_phone}</p>
+                      </td>
+                      <td className="max-w-sm px-5 py-4 text-xs">
+                        {order.items.map((item) => `${item.quantity}x ${item.productName}`).join(', ')}
+                      </td>
+                      <td className="whitespace-nowrap px-5 py-4">{getPaymentLabel(order)}</td>
+                      <td className="whitespace-nowrap px-5 py-4 font-black text-gray-900">Rp{formatCurrency(order.total_amount)}</td>
+                      <td className="px-5 py-4 text-right">
+                        <button
+                          type="button"
+                          onClick={() => setSelectedOrder(order)}
+                          className="rounded-xl bg-gray-100 px-3.5 py-2 text-xs font-bold text-gray-700 shadow-sm transition hover:bg-[#9B1B1E] hover:text-white"
+                        >
+                          Lihat struk
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
-      </div>
+      </section>
 
-      {/* 4. MODAL POP-UP STRUK RETAIL (SESUAI WIREFRAME DETAIL #12) */}
       {selectedOrder && (
         <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/60 p-3 backdrop-blur-sm sm:items-center sm:p-4">
-          <div className="my-auto w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl animate-in fade-in zoom-in duration-200">
-            {/* Area Struk Fisik (Bisa Dicetak) */}
-            <div id="printable-receipt" className="p-6 font-mono text-xs text-gray-800 bg-white">
-              {/* Header Toko */}
-              <div className="text-center pb-4 border-b border-dashed border-gray-300">
-                <h2 className="text-lg font-black tracking-wider text-gray-900 font-sans">
-                  JAJAN TIMES
-                </h2>
-                <p className="text-[11px] text-gray-500 font-sans mt-0.5">
-                  Komp. Tirta Regency D-2, Pameungpeuk, Kab. Bandung
-                </p>
-                <p className="text-[10px] text-gray-400 font-sans">
-                  WA: 0896-6772-3845 | IG: @jajantimes
-                </p>
+          <div className="my-auto w-full max-w-sm overflow-hidden rounded-3xl bg-white shadow-2xl">
+            <div id="printable-receipt" className="bg-white p-6 font-mono text-xs text-gray-800">
+              <div className="border-b border-dashed border-gray-300 pb-4 text-center">
+                <h2 className="font-sans text-lg font-black tracking-wider text-gray-900">JAJAN TIMES</h2>
+                <p className="mt-1 font-sans text-[11px] text-gray-500">Komp. Tirta Regency D-2, Pameungpeuk, Kab. Bandung</p>
+                <p className="font-sans text-[10px] text-gray-400">WA: 0896-6772-3845 | IG: @jajantimes</p>
               </div>
-
-              {/* Rincian Struk */}
-              <div className="py-3 border-b border-dashed border-gray-300 space-y-1 text-[11px]">
-                <div className="flex justify-between">
-                  <span>No. Struk:</span>
-                  <span className="font-bold">{selectedOrder.id}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Waktu:</span>
-                  <span>{selectedOrder.time}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Pelanggan:</span>
-                  <span className="font-bold">
-                    {selectedOrder.customer} ({selectedOrder.type})
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Kasir:</span>
-                  <span>Nurul Azkia</span>
-                </div>
+              <div className="space-y-1 border-b border-dashed border-gray-300 py-3 text-[11px]">
+                <ReceiptLine label="No. Order" value={selectedOrder.order_number} />
+                <ReceiptLine label="Waktu" value={formatDate(selectedOrder.created_at)} />
+                <ReceiptLine label="Pelanggan" value={selectedOrder.customer_name} />
+                <ReceiptLine label="Telepon" value={selectedOrder.customer_phone} />
+                <ReceiptLine label="Diproses oleh" value={selectedOrder.handled_by_name || '-'} />
               </div>
-
-              {/* Daftar Menu Pesanan */}
-              <div className="py-3 border-b border-dashed border-gray-300 space-y-2">
-                {selectedOrder.items.map((item, idx) => (
-                  <div key={idx} className="flex justify-between items-start">
+              <div className="space-y-2 border-b border-dashed border-gray-300 py-3">
+                {selectedOrder.items.map((item) => (
+                  <div key={item.id} className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="font-bold text-gray-900">{item.name}</div>
-                      <span className="text-gray-400 text-[10px]">
-                        {item.qty} x Rp{formatCurrency(item.price)}
-                      </span>
+                      <p className="font-bold text-gray-900">{item.productName}</p>
+                      <p className="text-[10px] text-gray-500">
+                        {item.quantity} x Rp{formatCurrency(item.unitPrice)}
+                      </p>
+                      {item.customNote && <p className="text-[10px] text-gray-500">Catatan: {item.customNote}</p>}
                     </div>
-                    <span className="font-bold text-gray-900">
-                      Rp{formatCurrency(item.qty * item.price)}
-                    </span>
+                    <span className="whitespace-nowrap font-bold">Rp{formatCurrency(item.subtotal)}</span>
                   </div>
                 ))}
               </div>
-
-              {/* Total & Pembayaran */}
-              <div className="py-3 border-b border-dashed border-gray-300 space-y-1.5 text-xs">
-                <div className="flex justify-between text-sm font-black text-gray-900">
-                  <span>TOTAL AKHIR:</span>
-                  <span>Rp{formatCurrency(selectedOrder.total)}</span>
-                </div>
-                <div className="flex justify-between text-gray-500">
-                  <span>Metode Bayar:</span>
-                  <span className="font-bold">{selectedOrder.paymentMethod}</span>
-                </div>
-                <div className="flex justify-between text-gray-500">
-                  <span>Uang Diterima:</span>
-                  <span>Rp{formatCurrency(selectedOrder.cashReceived)}</span>
-                </div>
-                <div className="flex justify-between text-gray-500">
-                  <span>Kembalian:</span>
-                  <span>Rp{formatCurrency(selectedOrder.cashChange)}</span>
-                </div>
+              {selectedOrder.customer_note && (
+                <p className="border-b border-dashed border-gray-300 py-3 text-[11px]">
+                  Catatan order: {selectedOrder.customer_note}
+                </p>
+              )}
+              <div className="space-y-1.5 border-b border-dashed border-gray-300 py-3 text-xs">
+                <ReceiptLine label="Metode bayar" value={getPaymentLabel(selectedOrder)} />
+                <ReceiptLine label="Status bayar" value="Lunas" />
+                <ReceiptLine label="TOTAL" value={`Rp${formatCurrency(selectedOrder.total_amount)}`} bold />
               </div>
-
-              {/* Footer Struk */}
-              <div className="text-center pt-4 text-[10px] text-gray-400 font-sans">
+              <div className="pt-4 text-center font-sans text-[10px] text-gray-400">
                 <p className="font-bold text-gray-700">*** TERIMA KASIH ***</p>
                 <p>Selamat menikmati jajanan khas Jajan Times!</p>
               </div>
             </div>
-
-            {/* Tombol Aksi di Bawah Struk */}
-            <div className="p-4 bg-gray-50 border-t border-gray-100 flex gap-2">
-              <button
-                onClick={handlePrintReceipt}
-                className="flex-1 py-2.5 bg-[#9B1B1E] hover:bg-[#801417] text-white font-bold rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition"
-              >
-                <span>🖨️</span>
-                <span>Cetak Struk</span>
+            <div className="flex gap-2 border-t border-gray-100 bg-gray-50 p-4">
+              <button type="button" onClick={() => window.print()} className="flex-1 rounded-xl bg-[#9B1B1E] py-2.5 text-xs font-bold text-white shadow-md hover:bg-[#801417]">
+                Cetak Struk
               </button>
-              <button
-                onClick={() => setSelectedOrder(null)}
-                className="py-2.5 px-4 bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold rounded-xl text-xs transition"
-              >
+              <button type="button" onClick={() => setSelectedOrder(null)} className="rounded-xl bg-gray-200 px-4 py-2.5 text-xs font-bold text-gray-700 hover:bg-gray-300">
                 Tutup
               </button>
             </div>
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function SummaryCard({ label, value, accent = false }) {
+  return (
+    <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+      <p className="text-xs font-bold uppercase tracking-wider text-gray-400">{label}</p>
+      <p className={`mt-2 text-xl font-black sm:text-2xl ${accent ? 'text-[#9B1B1E]' : 'text-gray-800'}`}>
+        {value}
+      </p>
+    </div>
+  );
+}
+
+function ReceiptLine({ label, value, bold = false }) {
+  return (
+    <div className={`flex justify-between gap-3 ${bold ? 'text-sm font-black text-gray-900' : 'text-gray-500'}`}>
+      <span>{label}:</span>
+      <span className="text-right">{value}</span>
     </div>
   );
 }

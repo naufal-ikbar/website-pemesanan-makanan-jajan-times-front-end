@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import ActiveOrders from '../components/ActiveOrders';
 import CategoryManagement from '../components/CategoryManagement';
 import CompletedOrders from '../components/CompletedOrders';
 import ProductManagement from '../components/ProductManagement';
@@ -99,8 +100,10 @@ export default function Dashboard({ user, onLogout }) {
           <p className="mt-0.5 text-sm text-gray-500">{currentPage.description}</p>
         </div>
 
-        {activeMenu === 'completed_orders' ? (
-          <CompletedOrders />
+        {activeMenu === 'active_orders' ? (
+          <ActiveOrders onAuthExpired={onLogout} />
+        ) : activeMenu === 'completed_orders' ? (
+          <CompletedOrders onAuthExpired={onLogout} />
         ) : activeMenu === 'products' ? (
           <ProductManagement user={user} onAuthExpired={onLogout} />
         ) : activeMenu === 'stocks' ? (

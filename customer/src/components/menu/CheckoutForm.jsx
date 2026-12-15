@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import useCart from '../../hooks/useCart.js';
+import Modal from '../ui/Modal.jsx';
 
 const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
@@ -31,29 +32,20 @@ export default function CheckoutForm({
 
   if (createdOrder) {
     return (
-      <section className="p-6 sm:p-8" aria-labelledby={checkoutTitleId}>
-        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#9b6b32]">
-          Pesanan dibuat
-        </p>
-        <h2 id={checkoutTitleId} className="mt-1 text-2xl font-black">
-          Terima kasih!
-        </h2>
-        <p className="mt-3 leading-7 text-[#806756]">
-          Pesanan <span className="font-bold text-[#3d2116]">{createdOrder.orderNumber}</span>{' '}
-          berhasil dibuat dengan total{' '}
-          <span className="font-bold text-[#b32624]">
-            {priceFormatter.format(createdOrder.totalAmount)}
-          </span>
-          . Silakan bayar saat pesanan diterima.
-        </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="mt-6 w-full rounded-xl bg-[#b32624] px-4 py-3 font-bold text-white transition hover:bg-[#85201c]"
-        >
-          Selesai
-        </button>
-      </section>
+      <Modal isOpen titleId={checkoutTitleId} onClose={onClose}>
+        <section className="p-6 text-center sm:p-8" aria-labelledby={checkoutTitleId}>
+          <h2 id={checkoutTitleId} className="text-xl font-black sm:text-2xl">
+            Pesanan Anda terkirim, silahkan tunggu dan ambil di lokasi.
+          </h2>
+          <button
+            type="button"
+            onClick={onClose}
+            className="mt-6 w-full rounded-xl bg-[#b32624] px-4 py-3 font-bold text-white transition hover:bg-[#85201c]"
+          >
+            Kembali
+          </button>
+        </section>
+      </Modal>
     );
   }
 
