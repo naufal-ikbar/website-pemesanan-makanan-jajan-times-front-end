@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import useCart from '../../hooks/useCart.js';
+
+const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 export default function CheckoutForm({
   item,
@@ -8,7 +11,10 @@ export default function CheckoutForm({
   onBack,
 }) {
   const [quantity, setQuantity] = useState('1');
-  const [checkoutSubmitted, setCheckoutSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+  const [createdOrder, setCreatedOrder] = useState(null);
+  const { clearCart } = useCart();
   const priceFormatter = new Intl.NumberFormat('id-ID', {
     style: 'currency',
     currency: 'IDR',
@@ -22,13 +28,84 @@ export default function CheckoutForm({
   );
   const checkoutTitleId = titleId || `checkout-title-${item.id}`;
 
+  if (createdOrder) {
+    return (
+      <section className="p-6 sm:p-8" aria-labelledby={checkoutTitleId}>
+        <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#9b6b32]">
+          Pesanan dibuat
+        </p>
+        <h2 id={checkoutTitleId} className="mt-1 text-2xl font-black">
+          Terima kasih!
+        </h2>
+        <p className="mt-3 leading-7 text-[#806756]">
+          Pesanan <span className="font-bold text-[#3d2116]">{createdOrder.orderNumber}</span>{' '}
+          berhasil dibuat dengan total{' '}
+          <span className="font-bold text-[#b32624]">
+            {priceFormatter.format(createdOrder.totalAmount)}
+          </span>
+          . Silakan bayar saat pesanan diterima.
+        </p>
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-6 w-full rounded-xl bg-[#b32624] px-4 py-3 font-bold text-white transition hover:bg-[#85201c]"
+        >
+          Selesai
+        </button>
+      </section>
+    );
+  }
+
   return (
     <form
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault();
-        setCheckoutSubmitted(true);
+        setErrorMessage('');
+        setIsSubmitting(true);
+
+        const formData = new FormData(event.currentTarget);
+        const orderPayload = {
+          items: orderItems.map((orderItem) => ({
+            productId: orderItem.id,
+            quantity: orderItem.quantity,
+          })),
+          customerName: formData.get('customerName'),
+          phone: formData.get('phone'),
+          paymentMethod: formData.get('paymentMethod'),
+          notes: formData.get('notes'),
+        };
+
+        try {
+          const response = await fetch(`${apiUrl}/api/orders`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(orderPayload),
+          });
+          const data = await response.json();
+          if (!response.ok || !data.success || !data.order) {
+            throw new Error(data.message || 'Pesanan tidak dapat dibuat.');
+          }
+
+          if (orderPayload.paymentMethod === 'midtrans') {
+            if (!data.order.redirectUrl) {
+              throw new Error('Tautan pembayaran tidak tersedia. Silakan hubungi admin.');
+            }
+            if (isCartCheckout) {
+              clearCart();
+            }
+            window.location.assign(data.order.redirectUrl);
+            return;
+          }
+          if (isCartCheckout) {
+            clearCart();
+          }
+          setCreatedOrder(data.order);
+        } catch (submitError) {
+          setErrorMessage(submitError.message || 'Terjadi kesalahan saat membuat pesanan.');
+        } finally {
+          setIsSubmitting(false);
+        }
       }}
-      onChange={() => setCheckoutSubmitted(false)}
       className="p-6 sm:p-8"
     >
       <div className="flex items-start justify-between gap-4">
@@ -122,8 +199,12 @@ export default function CheckoutForm({
           <legend className="text-sm font-semibold">Metode pembayaran</legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {[
-              { value: 'cash', label: 'Cash', description: 'Bayar tunai saat pesanan diterima' },
-              { value: 'transfer', label: 'Transfer', description: 'Pembayaran melalui transfer bank' },
+              { value: 'cash', label: 'Bayar di tempat', description: 'Bayar tunai saat pesanan diterima' },
+              {
+                value: 'midtrans',
+                label: 'Pembayaran online',
+                description: 'Pilih transfer bank, e-wallet, QRIS, atau metode lain di halaman pembayaran.',
+              },
             ].map((method) => (
               <label
                 key={method.value}
@@ -158,12 +239,9 @@ export default function CheckoutForm({
         </label>
       </div>
 
-      {checkoutSubmitted && (
-        <p
-          role="status"
-          className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-6 text-amber-900"
-        >
-          Detail checkout berhasil divalidasi. Belum ada pesanan atau transaksi yang dibuat.
+      {errorMessage && (
+        <p role="alert" className="mt-4 rounded-xl bg-rose-50 p-3 text-sm leading-6 text-rose-800">
+          {errorMessage}
         </p>
       )}
 
@@ -177,9 +255,10 @@ export default function CheckoutForm({
         </button>
         <button
           type="submit"
+          disabled={isSubmitting}
           className="w-full rounded-xl bg-[#b32624] px-4 py-3 font-bold text-white transition hover:bg-[#85201c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b32624] sm:flex-1"
         >
-          Validasi checkout
+          {isSubmitting ? 'Memproses pesanan...' : 'Buat pesanan'}
         </button>
       </div>
     </form>
