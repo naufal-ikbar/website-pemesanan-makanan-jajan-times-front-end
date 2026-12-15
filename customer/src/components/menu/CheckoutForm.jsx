@@ -11,6 +11,7 @@ export default function CheckoutForm({
   onBack,
 }) {
   const [quantity, setQuantity] = useState('1');
+  const [phone, setPhone] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
   const [createdOrder, setCreatedOrder] = useState(null);
@@ -183,10 +184,13 @@ export default function CheckoutForm({
             type="tel"
             name="phone"
             autoComplete="tel"
-            inputMode="tel"
-            pattern="[0-9+() -]{8,20}"
+            inputMode="numeric"
+            pattern="[0-9]{8,20}"
             title="Masukkan nomor telepon yang valid."
             required
+            maxLength={12}
+            value={phone}
+            onChange={(event) => setPhone(event.target.value.replace(/\D/g, ''))}
             className="rounded-xl border border-[#ead9c5] px-3 py-2.5 font-normal outline-none transition focus:border-[#b32624] focus:ring-2 focus:ring-[#b32624]/15"
             placeholder="Masukkan nomor WhatsApp anda"
           />
