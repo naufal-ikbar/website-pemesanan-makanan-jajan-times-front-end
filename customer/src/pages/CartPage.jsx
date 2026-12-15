@@ -106,10 +106,10 @@ export default function CartPage() {
                     />
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-3">
-                        <div>
+                        <div className="min-w-0">
                           <h3 className="text-lg font-extrabold">{item.name}</h3>
                           {item.description && (
-                            <p className="mt-1 line-clamp-2 text-sm leading-6 text-[#806756]">
+                            <p className="mt-1 wrap-break-word line-clamp-2 text-sm leading-6 text-[#806756]">
                               {item.description}
                             </p>
                           )}
