@@ -61,9 +61,19 @@ export default function CheckoutForm({
       onSubmit={async (event) => {
         event.preventDefault();
         setErrorMessage('');
-        setIsSubmitting(true);
-
         const formData = new FormData(event.currentTarget);
+        const paymentMethod = formData.get('paymentMethod');
+        let paymentTab = null;
+        if (paymentMethod === 'midtrans') {
+          paymentTab = window.open('about:blank', '_blank');
+          if (!paymentTab) {
+            setErrorMessage('Tab pembayaran diblokir browser. Izinkan pop-up untuk situs ini lalu coba lagi.');
+            return;
+          }
+          paymentTab.opener = null;
+        }
+
+        setIsSubmitting(true);
         const orderPayload = {
           items: orderItems.map((orderItem) => ({
             productId: orderItem.id,
@@ -71,7 +81,7 @@ export default function CheckoutForm({
           })),
           customerName: formData.get('customerName'),
           phone: formData.get('phone'),
-          paymentMethod: formData.get('paymentMethod'),
+          paymentMethod,
           notes: formData.get('notes'),
         };
 
@@ -93,7 +103,7 @@ export default function CheckoutForm({
             if (isCartCheckout) {
               clearCart();
             }
-            window.location.assign(data.order.redirectUrl);
+            paymentTab.location.href = data.order.redirectUrl;
             return;
           }
           if (isCartCheckout) {
@@ -101,6 +111,9 @@ export default function CheckoutForm({
           }
           setCreatedOrder(data.order);
         } catch (submitError) {
+          if (paymentTab && !paymentTab.closed) {
+            paymentTab.close();
+          }
           setErrorMessage(submitError.message || 'Terjadi kesalahan saat membuat pesanan.');
         } finally {
           setIsSubmitting(false);
@@ -261,6 +274,7 @@ export default function CheckoutForm({
           {isSubmitting ? 'Memproses pesanan...' : 'Buat pesanan'}
         </button>
       </div>
+      
     </form>
   );
 }
