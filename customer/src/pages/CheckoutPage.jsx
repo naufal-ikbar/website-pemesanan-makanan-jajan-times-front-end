@@ -15,6 +15,7 @@ function OrderStatus({ orderNumber }) {
   const [order, setOrder] = useState(null);
   const [error, setError] = useState('');
   const [refreshKey, setRefreshKey] = useState(0);
+  const navigate = useNavigate();
 
   useEffect(() => {
     let active = true;
@@ -53,6 +54,17 @@ function OrderStatus({ orderNumber }) {
     };
   }, [orderNumber, refreshKey]);
 
+  useEffect(() => {
+    if (order?.paymentMethod !== 'midtrans' || order.paymentStatus !== 'paid') {
+      return undefined;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      navigate('/', { replace: true });
+    }, 2500);
+    return () => window.clearTimeout(timeoutId);
+  }, [navigate, order]);
+
   const statusMessage = {
     paid: 'Pembayaran berhasil diterima. Pesananmu sedang diteruskan ke Jajan Times.',
     pending: 'Menunggu konfirmasi pembayaran dari Midtrans. Halaman ini akan diperbarui otomatis.',
@@ -79,7 +91,11 @@ function OrderStatus({ orderNumber }) {
         </p>
       )}
       <p className="mt-4 rounded-xl bg-[#fffaf2] p-4 leading-7 text-[#806756]" role="status">
-        {error || statusMessage[order?.paymentStatus] || 'Memuat status pesanan...'}
+        {error || (
+          order?.paymentMethod === 'midtrans' && order.paymentStatus === 'paid'
+            ? 'Pembayaran berhasil. Anda akan dialihkan ke halaman pelanggan...'
+            : statusMessage[order?.paymentStatus]
+        ) || 'Memuat status pesanan...'}
       </p>
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         {(isFailed || error) && (
@@ -95,10 +111,12 @@ function OrderStatus({ orderNumber }) {
           </button>
         )}
         <Link
-          to="/menu"
+          to={order?.paymentMethod === 'midtrans' && order.paymentStatus === 'paid' ? '/' : '/menu'}
           className="rounded-xl bg-[#b32624] px-4 py-3 text-center font-bold text-white transition hover:bg-[#85201c]"
         >
-          Kembali ke menu
+          {order?.paymentMethod === 'midtrans' && order.paymentStatus === 'paid'
+            ? 'Kembali ke beranda'
+            : 'Kembali ke menu'}
         </Link>
       </div>
     </section>
