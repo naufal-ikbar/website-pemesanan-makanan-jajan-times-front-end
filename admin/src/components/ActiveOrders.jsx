@@ -79,7 +79,7 @@ export default function ActiveOrders({ onAuthExpired }) {
       const matchesSearch =
         order.order_number.toLowerCase().includes(normalizedSearch) ||
         order.customer_name.toLowerCase().includes(normalizedSearch) ||
-        order.customer_phone.includes(normalizedSearch);
+        (order.customer_phone || '').includes(normalizedSearch);
       return matchesSearch && (filterStatus === 'ALL' || order.status === filterStatus);
     });
   }, [orders, searchTerm, filterStatus]);
@@ -205,9 +205,13 @@ export default function ActiveOrders({ onAuthExpired }) {
                     <div className="flex flex-wrap justify-between gap-3">
                       <div>
                         <p className="font-bold text-gray-900">{order.customer_name}</p>
-                        <a className="text-sm text-[#9B1B1E] hover:underline" href={`tel:${order.customer_phone}`}>
-                          {order.customer_phone}
-                        </a>
+                        {order.customer_phone ? (
+                          <a className="text-sm text-[#9B1B1E] hover:underline" href={`tel:${order.customer_phone}`}>
+                            {order.customer_phone}
+                          </a>
+                        ) : (
+                          <span className="text-sm text-gray-500">Tanpa nomor telepon</span>
+                        )}
                       </div>
                       <div className="text-right">
                         <p className="text-xs text-gray-500">Pembayaran</p>

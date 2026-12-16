@@ -76,7 +76,7 @@ export default function CompletedOrders({ onAuthExpired }) {
       const matchesSearch =
         order.order_number.toLowerCase().includes(normalizedSearch) ||
         order.customer_name.toLowerCase().includes(normalizedSearch) ||
-        order.customer_phone.includes(normalizedSearch);
+        (order.customer_phone || '').includes(normalizedSearch);
       const matchesPayment =
         filterPayment === 'ALL' ||
         (filterPayment === 'CASH' && order.payment_provider === 'manual') ||
@@ -184,7 +184,7 @@ export default function CompletedOrders({ onAuthExpired }) {
                       <td className="whitespace-nowrap px-5 py-4 text-xs">{formatDate(order.completed_at || order.updated_at)}</td>
                       <td className="px-5 py-4">
                         <p className="font-bold text-gray-800">{order.customer_name}</p>
-                        <p className="text-xs text-gray-500">{order.customer_phone}</p>
+                        <p className="text-xs text-gray-500">{order.customer_phone || 'Tanpa nomor telepon'}</p>
                       </td>
                       <td className="max-w-sm px-5 py-4 text-xs">
                         {order.items.map((item) => `${item.quantity}x ${item.productName}`).join(', ')}
@@ -222,7 +222,7 @@ export default function CompletedOrders({ onAuthExpired }) {
                 <ReceiptLine label="No. Order" value={selectedOrder.order_number} />
                 <ReceiptLine label="Waktu" value={formatDate(selectedOrder.created_at)} />
                 <ReceiptLine label="Pelanggan" value={selectedOrder.customer_name} />
-                <ReceiptLine label="Telepon" value={selectedOrder.customer_phone} />
+                <ReceiptLine label="Telepon" value={selectedOrder.customer_phone || '-'} />
                 <ReceiptLine label="Diproses oleh" value={selectedOrder.handled_by_name || '-'} />
               </div>
               <div className="space-y-2 border-b border-dashed border-gray-300 py-3">
