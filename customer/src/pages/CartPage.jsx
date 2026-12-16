@@ -54,7 +54,10 @@ export default function CartPage() {
 
       <main className="mx-auto max-w-7xl px-5 py-9 sm:px-8 sm:py-12 lg:px-12">
         {storageError && (
-          <p role="alert" className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
+          <p
+            role="alert"
+            className="mb-5 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+          >
             {storageError}
           </p>
         )}
@@ -133,7 +136,10 @@ export default function CartPage() {
                           >
                             <Minus size={15} aria-hidden="true" />
                           </button>
-                          <span className="min-w-9 text-center text-sm font-bold" aria-live="polite">
+                          <span
+                            className="min-w-9 text-center text-sm font-bold"
+                            aria-live="polite"
+                          >
                             {item.quantity}
                           </span>
                           <button
@@ -177,9 +183,6 @@ export default function CartPage() {
                   {priceFormatter.format(subtotal)}
                 </span>
               </div>
-              <p className="rounded-xl bg-[#fff8e9] p-3 text-xs leading-5 text-[#806756]">
-                Harga akhir dan ketersediaan akan dikonfirmasi saat kamu melakukan pemesanan.
-              </p>
               <Link
                 to="/checkout"
                 className="mt-5 flex w-full items-center justify-center rounded-xl bg-[#b32624] px-4 py-3 font-bold text-white transition hover:bg-[#85201c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b32624]"
