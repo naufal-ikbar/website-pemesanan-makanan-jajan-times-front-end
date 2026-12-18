@@ -79,7 +79,9 @@ export default function ProductTable({
                   </td>
                   <td className="px-5 py-3.5 text-gray-600">{product.category_name}</td>
                   <td className="px-5 py-3.5 font-bold text-gray-900">
-                    {formatCurrency.format(Number(product.price))}
+                    {!product.is_available && Number(product.price) === 0
+                      ? 'Belum diatur'
+                      : formatCurrency.format(Number(product.price))}
                   </td>
                   <td className="px-5 py-3.5 text-gray-600 ">
                     {product.production_type === 'ready' ? 'Siap tersedia' : 'Berdasarkan pesanan'}

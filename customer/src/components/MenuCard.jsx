@@ -58,7 +58,9 @@ export default function MenuCard({ item }) {
         >
           {item.is_available ? 'Tersedia' : 'Tidak tersedia'}
         </span>
-        <p className="mt-3 font-extrabold text-[#b32624]">{formattedPrice}</p>
+        <p className="mt-3 font-extrabold text-[#b32624]">
+          {!item.is_available && Number(item.price) === 0 ? 'Harga belum ditetapkan' : formattedPrice}
+        </p>
       </div>
 
       <div className="flex justify-between items-center ">

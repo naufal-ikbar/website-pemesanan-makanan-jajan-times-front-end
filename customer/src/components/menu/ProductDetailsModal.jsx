@@ -40,7 +40,9 @@ export default function ProductDetailsModal({
         </div>
 
         <p className="mt-3 leading-7 text-[#806756]">{item.description}</p>
-        <p className="mt-4 text-xl font-extrabold text-[#b32624]">{formattedPrice}</p>
+        <p className="mt-4 text-xl font-extrabold text-[#b32624]">
+          {!item.is_available && Number(item.price) === 0 ? 'Harga belum ditetapkan' : formattedPrice}
+        </p>
 
         <dl
           aria-label="Informasi produk"

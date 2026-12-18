@@ -4,6 +4,7 @@ import MenuPages from './pages/MenuPages.jsx';
 import LocationPages from './pages/LocationPages.jsx';
 import CartPage from './pages/CartPage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
+import RecommendationPage from './pages/RecommendationPage.jsx';
 import Navbar from './components/layout/MyNavbar.jsx';
 import ChatWidget from './components/chat/ChatWidget.jsx';
 import { useLocation } from 'react-router-dom';
@@ -20,6 +21,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePages />} />
           <Route path="/menu" element={<MenuPages />} />
+          <Route path="/rekomendasi" element={<RecommendationPage />} />
           <Route path="/keranjang" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
           <Route path="/lokasi" element={<LocationPages />} />

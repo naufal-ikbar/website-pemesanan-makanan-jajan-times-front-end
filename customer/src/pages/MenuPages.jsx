@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import MenuCard from '../components/MenuCard.jsx';
 import useProducts from '../hooks/useProducts.js';
 
@@ -22,14 +23,22 @@ export default function MenuPages() {
                 semua ada di sini.
               </p>
             </div>
-            <a
-              href="https://wa.me/6289667723845"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex shrink-0 items-center gap-2 font-bold text-[#b32624] transition hover:text-[#85201c]"
-            >
-              Pesan via WhatsApp <ArrowRight aria-hidden="true" size={16} />
-            </a>
+            <div className="flex shrink-0 flex-col items-center gap-3 sm:items-end">
+              <Link
+                to="/rekomendasi"
+                className="inline-flex items-center gap-2 rounded-full bg-[#b32624] px-5 py-3 font-bold text-white transition hover:bg-[#85201c]"
+              >
+                Coba rekomendasi produk <ArrowRight aria-hidden="true" size={16} />
+              </Link>
+              <a
+                href="https://wa.me/6289667723845"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 font-bold text-[#b32624] transition hover:text-[#85201c]"
+              >
+                Pesan via WhatsApp <ArrowRight aria-hidden="true" size={16} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -50,6 +59,12 @@ export default function MenuPages() {
           {error && <p role="alert" className="col-span-full text-red-700">{error}</p>}
           {!isLoading && !error && products.length === 0 && (
             <p className="col-span-full text-[#806756]">Belum ada produk yang tersedia.</p>
+          )}
+          {!isLoading && !error && products.some((item) => !item.is_available && Number(item.price) === 0) && (
+            <p className="col-span-full rounded-xl bg-amber-50 p-4 text-sm text-amber-900">
+              Beberapa produk rekomendasi belum memiliki harga. Produk tersebut dapat dilihat,
+              tetapi belum bisa dipesan sampai admin melengkapi datanya.
+            </p>
           )}
           {!error && products.map((item) => <MenuCard key={item.id} item={item} />)}
         </div>

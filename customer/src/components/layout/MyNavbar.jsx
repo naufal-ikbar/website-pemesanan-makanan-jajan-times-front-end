@@ -84,6 +84,14 @@ export default function Navbar() {
           Menu
         </Link>
         <Link
+          to="/rekomendasi"
+          onClick={closeMenu}
+          aria-current={pathname === '/rekomendasi' ? 'page' : undefined}
+          className={linkClassName}
+        >
+          Rekomendasi
+        </Link>
+        <Link
           to="/keranjang"
           onClick={closeMenu}
           aria-current={pathname === '/keranjang' ? 'page' : undefined}
