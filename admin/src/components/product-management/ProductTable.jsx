@@ -72,19 +72,21 @@ export default function ProductTable({
                       </div>
                     </div>
                   </td>
-                  <td className="max-w-xs whitespace-normal wrap-break-word px-5 py-3.5 text-gray-600">
-                    <p>{product.description || 'Tanpa deskripsi'}</p>
+                  <td className="max-w-[12rem] px-5 py-3.5 text-gray-600">
+                    <p className="whitespace-normal wrap-break-word">
+                      {product.description || 'Tanpa deskripsi'}
+                    </p>
                   </td>
                   <td className="px-5 py-3.5 text-gray-600">{product.category_name}</td>
                   <td className="px-5 py-3.5 font-bold text-gray-900">
                     {formatCurrency.format(Number(product.price))}
                   </td>
-                  <td className="px-5 py-3.5 text-gray-600">
+                  <td className="px-5 py-3.5 text-gray-600 ">
                     {product.production_type === 'ready' ? 'Siap tersedia' : 'Berdasarkan pesanan'}
                   </td>
                   <td className="px-5 py-3.5">
                     <span
-                      className={`rounded-full px-2.5 py-1 text-xs font-bold ${
+                      className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-bold ${
                         product.is_available
                           ? 'bg-green-100 text-green-800'
                           : 'bg-gray-100 text-gray-600'
