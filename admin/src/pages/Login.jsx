@@ -223,16 +223,6 @@ export default function Login({ onLoginSuccess, noticeMessage = '' }) {
               )}
             </button>
           </form>
-
-          {/* Footer Tambahan */}
-          <div className="mt-6 text-center">
-            <a
-              href="/"
-              className="text-xs text-gray-500 hover:text-[#9B1B1E] font-medium transition flex items-center justify-center gap-1"
-            >
-              <span>← Kembali ke Halaman Katalog</span>
-            </a>
-          </div>
         </div>
       </div>
     </div>

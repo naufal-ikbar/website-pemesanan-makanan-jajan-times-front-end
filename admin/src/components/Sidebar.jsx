@@ -261,7 +261,8 @@ export default function Sidebar({
 
         <div className="border-t border-gray-100 p-4">
           <button
-            onClick={onLogout}
+            type="button"
+            onClick={() => onLogout()}
             className="group flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-sm font-bold text-red-600 transition duration-150 hover:bg-red-50 hover:text-red-700"
           >
             <svg

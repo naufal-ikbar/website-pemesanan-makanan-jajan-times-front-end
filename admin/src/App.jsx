@@ -18,7 +18,8 @@ function App() {
   const handleLogout = useCallback((notice = '') => {
     localStorage.removeItem('jajan_times_token');
     localStorage.removeItem('jajan_times_user');
-    setAuthNotice(notice);
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    setAuthNotice(typeof notice === 'string' ? notice : '');
     setUser(null);
   }, []);
 
