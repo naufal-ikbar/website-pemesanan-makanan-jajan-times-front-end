@@ -5,8 +5,12 @@ import LocationPages from './pages/LocationPages.jsx';
 import CartPage from './pages/CartPage.jsx';
 import CheckoutPage from './pages/CheckoutPage.jsx';
 import Navbar from './components/layout/MyNavbar.jsx';
+import ChatWidget from './components/chat/ChatWidget.jsx';
+import { useLocation } from 'react-router-dom';
 
 function App() {
+  const { pathname } = useLocation();
+
   return (
     <div className="App">
       <header className="sticky top-0 z-50 shadow-xs border  border-stone-200 bg-[#FFF9EF]/95 backdrop-blur-md">
@@ -21,6 +25,7 @@ function App() {
           <Route path="/lokasi" element={<LocationPages />} />
         </Routes>
       </main>
+      {pathname === '/' && <ChatWidget />}
     </div>
   );
 }

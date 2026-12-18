@@ -206,8 +206,8 @@ function DashboardHome({ adminName, canManageStock, onNavigate, onAuthExpired })
 
   return (
     <section className="space-y-5 sm:space-y-6">
-      <div className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#7f1518] via-[#9B1B1E] to-[#bd3430] p-5 text-white shadow-lg shadow-red-950/10 sm:p-8">
-        <div className="absolute -right-10 -top-20 -z-10 h-64 w-64 rounded-full border-[32px] border-white/5" />
+      <div className="relative isolate overflow-hidden rounded-3xl bg-linear-to-br from-[#7f1518] via-[#9B1B1E] to-[#bd3430] p-5 text-white shadow-lg shadow-red-950/10 sm:p-8">
+        <div className="absolute -right-10 -top-20 -z-10 h-64 w-64 rounded-full border-32 border-white/5" />
         <div className="absolute -bottom-24 right-1/4 -z-10 h-48 w-48 rounded-full bg-[#FBBF24]/10 blur-2xl" />
         <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>

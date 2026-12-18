@@ -135,7 +135,7 @@ export default function ProductManagement({ user, onAuthExpired }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed right-4 top-4 z-[80] flex w-[calc(100%-2rem)] max-w-sm items-center gap-3 rounded-2xl border border-green-200 bg-white p-4 text-sm text-gray-800 shadow-xl shadow-green-950/10 sm:right-6 sm:top-6"
+          className="fixed right-4 top-4 z-80 flex w-[calc(100%-2rem)] max-w-sm items-center gap-3 rounded-2xl border border-green-200 bg-white p-4 text-sm text-gray-800 shadow-xl shadow-green-950/10 sm:right-6 sm:top-6"
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green-100 text-lg font-black text-green-700" aria-hidden="true">
             ✓
@@ -206,7 +206,7 @@ export default function ProductManagement({ user, onAuthExpired }) {
 
       {pendingDelete && (
         <div
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-gray-950/55 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-60 flex items-center justify-center bg-gray-950/55 p-4 backdrop-blur-sm"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !isDeleting) setPendingDelete(null);
           }}
