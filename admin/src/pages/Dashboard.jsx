@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import ActiveOrders from '../components/ActiveOrders';
 import CategoryManagement from '../components/CategoryManagement';
 import CompletedOrders from '../components/CompletedOrders';
+import DashboardHome from '../components/DashboardHome';
 import NewOrder from '../components/NewOrder';
 import ProductManagement from '../components/ProductManagement';
 import Sidebar from '../components/Sidebar';
@@ -9,8 +10,8 @@ import StockManagement from '../components/StockManagement';
 
 const menuPages = {
   dashboard: {
-    title: 'Dashboard Keuangan',
-    description: 'Sistem operasional UMKM Jajan Times',
+    title: 'Dashboard Beranda',
+    description: 'Ringkasan operasional Jajan Times hari ini.',
   },
   pos: {
     title: 'Mesin Kasir (POS)',
@@ -52,12 +53,12 @@ function getMenuFromHash() {
   const activeMenu = Object.keys(menuRoutes).find(
     (menuId) => menuRoutes[menuId] === window.location.hash,
   );
-  return activeMenu ?? 'completed_orders';
+  return activeMenu ?? 'dashboard';
 }
 
 export default function Dashboard({ user, onLogout }) {
   const [activeMenu, setActiveMenu] = useState(getMenuFromHash);
-  const currentPage = menuPages[activeMenu] ?? menuPages.completed_orders;
+  const currentPage = menuPages[activeMenu] ?? menuPages.dashboard;
 
   const navigateToMenu = useCallback((menuId) => {
     const route = menuRoutes[menuId];
@@ -101,7 +102,14 @@ export default function Dashboard({ user, onLogout }) {
           <p className="mt-0.5 text-sm text-gray-500">{currentPage.description}</p>
         </div>
 
-        {activeMenu === 'pos' ? (
+        {activeMenu === 'dashboard' ? (
+          <DashboardHome
+            adminName={user?.username || user?.name || 'Admin Jajan'}
+            canManageStock={user?.role === 'admin'}
+            onNavigate={navigateToMenu}
+            onAuthExpired={onLogout}
+          />
+        ) : activeMenu === 'pos' ? (
           <NewOrder onAuthExpired={onLogout} />
         ) : activeMenu === 'active_orders' ? (
           <ActiveOrders onAuthExpired={onLogout} />
@@ -113,14 +121,7 @@ export default function Dashboard({ user, onLogout }) {
           <StockManagement onAuthExpired={onLogout} />
         ) : activeMenu === 'categories' ? (
           <CategoryManagement onAuthExpired={onLogout} />
-        ) : (
-          <div className="rounded-2xl border border-gray-200 bg-white p-6 text-center text-gray-400 sm:p-12">
-            <span className="text-4xl" aria-hidden="true">🛠️</span>
-            <p className="mt-2 text-sm font-semibold">
-              Halaman ini sedang dikerjakan oleh partner tim (Naufal / DS).
-            </p>
-          </div>
-        )}
+        ) : null}
       </main>
     </div>
   );
