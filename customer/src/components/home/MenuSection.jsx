@@ -49,7 +49,7 @@ function MenuSection() {
         {!isLoading && !error && products.length === 0 && (
           <p className="col-span-full text-[#806756]">Belum ada produk yang tersedia.</p>
         )}
-        {!error && products.map((item) => <MenuCard key={item.id} item={item} />)}
+        {!error && products.slice(0, 4).map((item) => <MenuCard key={item.id} item={item} />)}
       </ScrollReveal>
     </section>
   );

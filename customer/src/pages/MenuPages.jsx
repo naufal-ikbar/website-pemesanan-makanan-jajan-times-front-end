@@ -30,14 +30,6 @@ export default function MenuPages() {
               >
                 Coba rekomendasi produk <ArrowRight aria-hidden="true" size={16} />
               </Link>
-              <a
-                href="https://wa.me/6289667723845"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 font-bold text-[#b32624] transition hover:text-[#85201c]"
-              >
-                Pesan via WhatsApp <ArrowRight aria-hidden="true" size={16} />
-              </a>
             </div>
           </div>
         </div>
@@ -54,7 +46,7 @@ export default function MenuPages() {
           <span className="text-sm font-semibold text-[#92745e]">{products.length} pilihan</span>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
           {isLoading && <p className="col-span-full text-[#806756]">Memuat produk...</p>}
           {error && <p role="alert" className="col-span-full text-red-700">{error}</p>}
           {!isLoading && !error && products.length === 0 && (

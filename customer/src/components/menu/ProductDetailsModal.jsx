@@ -70,11 +70,11 @@ export default function ProductDetailsModal({
               </span>
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-3 py-3">
-            <dt className="shrink-0 text-[#806756]">Permintaan khusus</dt>
-            <dd>
+          <div className="flex py-3">
+            <dt className="shrink-2 text-[#806756]">Permintaan khusus</dt>
+            <dd className='shrink-0'>
               <span
-                className={`inline-block rounded-full px-3 py-1.5 text-right text-xs font-bold ${
+                className={`rounded-full px-3 py-1.5 text-right text-xs font-bold ${
                   item.is_customizable
                     ? 'bg-violet-100 text-violet-800'
                     : 'bg-stone-100 text-stone-700'

@@ -35,7 +35,7 @@ export default function MenuCard({ item }) {
       <img
         src={productImage}
         alt={item.name}
-        className="aspect-[1.35] h-auto w-full rounded-2xl bg-[#f5e1c4] object-cover transition-transform group-hover:scale-[1.02]"
+        className="aspect-[1.35] h-auto max-w-full rounded-2xl bg-[#f5e1c4] object-cover transition-transform group-hover:scale-[1.02]"
       />
 
       <div className="flex flex-1 items-stretch justify-between gap-3">
