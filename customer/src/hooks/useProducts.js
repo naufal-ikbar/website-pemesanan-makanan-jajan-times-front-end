@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
+import { API_BASE_URL } from '../lib/api.js';
 
-const productsUrl = `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/products`;
+const productsUrl = `${API_BASE_URL}/api/products`;
 
 export default function useProducts() {
   const [products, setProducts] = useState([]);

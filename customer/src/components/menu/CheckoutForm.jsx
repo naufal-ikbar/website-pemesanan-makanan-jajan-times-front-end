@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import useCart from '../../hooks/useCart.js';
+import { API_BASE_URL } from '../../lib/api.js';
 import Modal from '../ui/Modal.jsx';
-
-const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 
 export default function CheckoutForm({
   item,
@@ -79,7 +78,7 @@ export default function CheckoutForm({
         };
 
         try {
-          const response = await fetch(`${apiUrl}/api/orders`, {
+          const response = await fetch(`${API_BASE_URL}/api/orders`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(orderPayload),

@@ -1,4 +1,6 @@
-const API_URL = `${import.meta.env.VITE_API_URL || 'http://localhost:3000'}/api/recommendations`;
+import { API_BASE_URL } from '../lib/api.js';
+
+const API_URL = `${API_BASE_URL}/api/recommendations`;
 
 async function request(path, options = {}) {
   const response = await fetch(`${API_URL}${path}`, {

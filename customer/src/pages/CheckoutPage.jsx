@@ -3,8 +3,8 @@ import { ArrowLeft } from 'lucide-react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import CheckoutForm from '../components/menu/CheckoutForm.jsx';
 import useCart from '../hooks/useCart.js';
+import { API_BASE_URL } from '../lib/api.js';
 
-const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 const priceFormatter = new Intl.NumberFormat('id-ID', {
   style: 'currency',
   currency: 'IDR',
@@ -25,7 +25,7 @@ function OrderStatus({ orderNumber }) {
     async function loadOrder() {
       try {
         const response = await fetch(
-          `${apiUrl}/api/orders/${encodeURIComponent(orderNumber)}`,
+          `${API_BASE_URL}/api/orders/${encodeURIComponent(orderNumber)}`,
           { signal: controller.signal },
         );
         const data = await response.json();
