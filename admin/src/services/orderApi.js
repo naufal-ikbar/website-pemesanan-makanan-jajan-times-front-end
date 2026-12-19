@@ -1,4 +1,6 @@
-const API_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:3000').replace(/\/$/, '')}/api/orders`;
+import { API_BASE_URL } from '../lib/api.js';
+
+const API_URL = `${API_BASE_URL}/api/orders`;
 
 export async function requestOrders(path = '', options = {}, onAuthExpired) {
   const token = localStorage.getItem('jajan_times_token');
